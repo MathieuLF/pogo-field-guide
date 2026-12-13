@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 ## 1.2.0 — 2026-12-12
 
@@ -12,9 +12,9 @@
 - Shortened the 95% query with exhaustive equivalence checking.
 - Added source/evidence records and more precise shortlist labels.
 
-### Interface & Hosting
+### Interface
 
-- Added MIT license, English-only README, `.gitignore`, and `CNAME` for `https://pogo.nethercore.dev`.
+- Added MIT license, English-only README and `.gitignore`.
 - Added canonical link, Open Graph metadata, and referrer policy in `src/template.html`.
 - Hardened UTF-8/LF handling in `build.py` and `tests/static.test.py`, cancelled pending search animation frames on clear/reset, reset dialog backdrop tracking on close/cancel, and added `lang`/`dir` attributes to cleanup preflight and diagnostic clauses.
 - Refined compact blue/yellow/teal design; code wraps on small screens.

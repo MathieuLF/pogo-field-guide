@@ -53,9 +53,7 @@ Exact hundos (`15/15/15`) and nundos (`0/0/0`) are excluded in every mode. Appra
 ```text
 .
 ├── index.html                   # Standalone generated build (zero runtime dependencies)
-├── build.py                     # Dependency-free Python build script
-├── CNAME                        # Custom domain configuration (pogo.nethercore.dev)
-├── .nojekyll                    # Disables Jekyll processing on GitHub Pages
+├── build.py                     # Generates index.html from src/
 ├── src/
 │   ├── template.html            # Base HTML shell & modal dialogs
 │   ├── style.css                # Responsive CSS (dark theme, print, reduced motion)
@@ -76,16 +74,6 @@ Exact hundos (`15/15/15`) and nundos (`0/0/0`) are excluded in every mode. Appra
     ├── commands-audit.json      # Machine-readable per-command audit log
     ├── commands-keywords.json   # Extracted EN/FR keyword reference table
     └── verification.json        # Recorded automated verification output
-```
-
-## Build & Hosting
-
-`index.html` is a self-contained single-file build with inline CSS, data, and JavaScript (no frameworks, external fonts, or external image assets). You can open `index.html` directly in a browser or host the repository root directly on GitHub Pages (configured for `https://pogo.nethercore.dev` via `CNAME` and `.nojekyll`).
-
-Always edit files under `src/` rather than hand-editing `index.html`, then rebuild:
-
-```bash
-python build.py
 ```
 
 ## Verification & Tests
