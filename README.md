@@ -48,92 +48,13 @@ Badges indicate evidence level: **documented** (supported keywords), **community
 
 Exact hundos (`15/15/15`) and nundos (`0/0/0`) are excluded in every mode. Appraisal bands conservatively protect some spreads below the threshold. The generated query is a **review shortlist**, not a safe automatic transfer list — favorite/tag important Pokémon first, inspect forms and PvP candidates individually, and remember that `count` / `total` groups by Pokédex number rather than form. Transfers cannot be undone.
 
-## Project Structure
+## Build
 
-```text
-.
-├── index.html                   # Standalone generated build (zero runtime dependencies)
-├── build.py                     # Generates index.html from src/ (version + CSP hashes)
-├── CHANGELOG.md                 # Release notes; first heading = release version
-├── src/
-│   ├── template.html            # Base HTML shell & modal dialogs
-│   ├── style.css                # Responsive CSS (dark theme, print, reduced motion)
-│   ├── engine.js                # Cleanup query & IV band generator (EN/FR)
-│   ├── app.js                   # UI state, search, clipboard, pins, dialogs
-│   ├── analytics.js             # Privacy-restricted Umami wrapper
-│   ├── commands.json            # Command catalog + audit provenance
-│   └── labels.json              # Bilingual UI strings (EN/FR)
-├── tests/
-│   ├── run_all.py               # Rebuild + run every suite + record verification.json
-│   ├── catalog.test.mjs         # Labels, routine, categories & version consistency
-│   ├── iv.test.mjs              # Exhaustive 24,576-case IV & recipe test suite
-│   ├── iv-independent.test.mjs  # Independent semantic IV evaluator
-│   ├── static.test.py           # HTML, ARIA, CSP hashes, JS syntax & catalog checks
-│   ├── copy-analytics.test.mjs  # Mocked clipboard & analytics privacy tests
-│   └── browser.test.py          # Optional Playwright Chromium E2E test suite
-└── docs/
-    ├── ANALYTICS.md             # Umami event schema & privacy boundaries
-    ├── commands-audit.md        # Human-readable command audit summary
-    ├── commands-audit.json      # Machine-readable per-command audit log
-    ├── commands-keywords.json   # Extracted EN/FR keyword reference table
-    └── verification.json        # Recorded automated verification output
-```
-
-## Verification & Tests
-
-One command rebuilds `index.html`, runs every suite (including the Playwright suite when installed) and, if all pass, records the output in `docs/verification.json`:
-
-```bash
-python tests/run_all.py            # --no-browser to skip Playwright, --no-record to leave docs untouched
-```
-
-Individual suites (Python 3 + Node.js, no dependencies):
+`index.html` is generated and not tracked. Edit the files in `src/`, then run:
 
 ```bash
 python build.py
-node tests/catalog.test.mjs
-node tests/iv.test.mjs
-node tests/iv-independent.test.mjs
-python tests/static.test.py index.html
-node tests/copy-analytics.test.mjs
 ```
-
-The release version comes from the first `## [x.y.z]` heading of `CHANGELOG.md`; never hard-code it in `src/` (use `@@VERSION@@`).
-
-Coverage includes:
-
-- 24,576 exhaustive IV / mode / language combinations checked by two independent evaluators.
-- Mathematical verification of hundos/nundos, PvP complement logic, and advanced IV recipes.
-- Static checks on HTML structure, unique IDs, ARIA targets, CSP hashes, JS syntax, and bilingual catalog integrity.
-- Source consistency: EN/FR label parity with no dead keys, routine order vs. `daily` flags, categories and single-sourced version.
-- 12 simulated clipboard/analytics cases plus 5 modal/keyboard regression checks.
-
-### Optional Browser Regression Suite
-
-If Playwright and Chromium are installed, you can run the real-browser suite (isolated local server, all external requests blocked, real Clipboard API readback, modal focus containment, CSP-violation detection, and responsive checks across widths 320–1440 px):
-
-```bash
-python -m pip install playwright
-python -m playwright install chromium
-python tests/browser.test.py index.html --screenshots screenshots
-```
-
-## Security
-
-`build.py` emits a strict `Content-Security-Policy` `<meta>` built from SHA-256 hashes of the final inline `<style>` and `<script>` blocks: `default-src 'none'`, no `unsafe-inline`, and only `https://stats.nethercore.dev` allowed for external scripts and requests. Any edit to `src/` therefore requires a rebuild (the static test fails on stale hashes).
-
-When serving behind a CDN, disable features that rewrite or inject inline scripts (e.g. Cloudflare Rocket Loader or injected beacons), or they will be blocked by the policy. Response-header-only protections such as `frame-ancestors` cannot be set from a `<meta>` tag; add them on the server if needed.
-
-## Privacy & Analytics
-
-The hosted site includes a single [Umami](https://umami.is/) script pointing to `https://stats.nethercore.dev/script.js` with URL query strings and hashes excluded. Custom events (`command_copy`, `cleanup_copy`, `diagnostic_copy`, `language_change`, `command_pin`, `credits_open`, `studio_click`, `view_change`) use a strict allowlist of fixed IDs and option flags.
-
-- Search input text, raw query strings, custom tag names, and Easter egg state are **never** sent.
-- No Pokémon GO account or login is accessed.
-- Custom events are disabled on `file:`, `localhost`, and `127.0.0.1`, and respect `localStorage.getItem('umami.disabled') === 'true'`.
-- The app works identically when Umami is blocked or offline.
-
-See [docs/ANALYTICS.md](docs/ANALYTICS.md) for full event specifications.
 
 ## Credits & Sources
 
@@ -145,7 +66,6 @@ Sources verified on December 12, 2026:
 - [Leidwesen — Phrase Translator](https://github.com/Leidwesen/PhraseTranslator)
 - [PokeMiners — Extracted Game Assets](https://github.com/PokeMiners/pogo_assets)
 - [Pokémon GO Hub — Search Strings](https://db.pokemongohub.net/tools/search-strings)
-- [Umami — Tracker Functions](https://docs.umami.is/docs/tracker-functions)
 
 Built by [Nethercore Studio](https://nethercore.dev/).
 
