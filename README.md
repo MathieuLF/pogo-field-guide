@@ -24,7 +24,7 @@ Click **Copy** on any command and paste it into the corresponding in-game search
 
 ## Command Audit & Limitations
 
-All 121 catalog entries were audited against official Pokémon GO help (EN/FR), community research (Leidwesen SearchPhrases / PhraseTranslator), and extracted game localization data. Full per-command provenance is recorded in [docs/commands-audit.json](docs/commands-audit.json) (summary in [docs/commands-audit.md](docs/commands-audit.md)).
+All 121 catalog entries were audited against official Pokémon GO help (EN/FR), community research (Leidwesen SearchPhrases / PhraseTranslator), and extracted game localization data.
 
 Key audit notes:
 
