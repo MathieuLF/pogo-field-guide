@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a portable HTML from readable source files. No third-party dependencies.
 
-- The release version is read from the first "## x.y.z" heading of CHANGELOG.md
+- The release version is read from the first "## [x.y.z]" heading of CHANGELOG.md
   and injected wherever @@VERSION@@ appears (template, labels, analytics).
 - A strict Content-Security-Policy <meta> is generated from SHA-256 hashes of the
   final inline <style> and executable <script> blocks, so no 'unsafe-inline' is needed.
@@ -19,9 +19,9 @@ def read(path):
 
 
 def release_version():
-    match = re.search(r'^## (\d+\.\d+\.\d+)\b', read(root / 'CHANGELOG.md'), re.M)
+    match = re.search(r'^## \[?(\d+\.\d+\.\d+)\]?', read(root / 'CHANGELOG.md'), re.M)
     if not match:
-        raise ValueError('CHANGELOG.md needs a "## x.y.z" release heading')
+        raise ValueError('CHANGELOG.md needs a "## [x.y.z]" release heading')
     return match.group(1)
 
 

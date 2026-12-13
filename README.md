@@ -98,7 +98,7 @@ python tests/static.test.py index.html
 node tests/copy-analytics.test.mjs
 ```
 
-The release version comes from the first `## x.y.z` heading of `CHANGELOG.md`; never hard-code it in `src/` (use `@@VERSION@@`).
+The release version comes from the first `## [x.y.z]` heading of `CHANGELOG.md`; never hard-code it in `src/` (use `@@VERSION@@`).
 
 Coverage includes:
 

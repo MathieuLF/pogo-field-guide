@@ -44,7 +44,7 @@ for (const c of commands) assert.ok(['official', 'community', 'approximate'].inc
 checks++;
 
 // 6. The version is single-sourced from CHANGELOG.md; sources only carry the build marker.
-const version = read('CHANGELOG.md').match(/^## (\d+\.\d+\.\d+)\b/m)?.[1];
+const version = read('CHANGELOG.md').match(/^## \[?(\d+\.\d+\.\d+)\]?/m)?.[1];
 assert.ok(version, 'CHANGELOG.md release heading missing');
 for (const file of ['src/template.html', 'src/labels.json', 'src/analytics.js', 'src/app.js', 'src/engine.js', 'src/style.css'])
   assert.ok(!/\bv?\d+\.\d+\.\d+\b/.test(read(file).replace(/https?:\/\/\S+/g, '').replace(/\d+\.\d+\.\d+\.\d+/g, '')), `${file}: hard-coded version; use @@VERSION@@`);

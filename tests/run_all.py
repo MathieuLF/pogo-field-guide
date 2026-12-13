@@ -4,7 +4,7 @@
 Usage: python tests/run_all.py [--no-browser] [--no-record]
 The Playwright suite runs only if the `playwright` package is importable.
 """
-import argparse, datetime, importlib.util, json, pathlib, subprocess, sys
+import argparse, datetime, importlib.util, json, pathlib, re, subprocess, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
@@ -36,7 +36,7 @@ for cmd in suites:
         print((r.stdout + r.stderr).strip()[-3000:], file=sys.stderr)
     checks.append({'command': label, 'exitCode': r.returncode, 'output': r.stdout.replace('\r\n', '\n')})
 
-version = next(l[3:].split()[0] for l in (root / 'CHANGELOG.md').read_text(encoding='utf-8').splitlines() if l.startswith('## '))
+version = re.search(r'^## \[?(\d+\.\d+\.\d+)\]?', (root / 'CHANGELOG.md').read_text(encoding='utf-8'), re.M).group(1)
 not_performed = ['Live Pokémon GO command execution', 'Real Umami event ingestion']
 if not browser:
     not_performed += ['Browser/mobile visual rendering', 'Real clipboard readback']
