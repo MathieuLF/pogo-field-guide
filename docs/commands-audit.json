@@ -1,0 +1,3051 @@
+{
+  "auditDate": "2026-12-12",
+  "input": "pogo-commands-v1.1.0.html",
+  "reviewed": 122,
+  "retained": 121,
+  "removed": [
+    "mega-super"
+  ],
+  "counts": {
+    "approximate": 34,
+    "official": 49,
+    "community": 38,
+    "unconfirmed": 1
+  },
+  "liveGameTests": 0,
+  "method": "Official EN/FR help, original first-hand research and keyword localization data. Exact semantics are separated from useful but approximate recipes. No Pokémon GO account or running client was accessed.",
+  "statusDefinitions": {
+    "official": "Keywords documented in official help; custom combinations are derived from those operators, not certified by the publisher.",
+    "community": "Additional syntax or localization supported by original research/game data, without live testing here.",
+    "approximate": "Syntax is documented but the advertised task needs manual review because of broader matching, incomplete game checks or static lists.",
+    "unconfirmed": "Insufficient support for a dependable public command; removed."
+  },
+  "sourceRegistry": {
+    "official-en": "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+    "official-fr": "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+    "research": "https://leidwesen.github.io/SearchPhrases/",
+    "research-code": "https://github.com/Leidwesen/SearchPhrases/blob/main/js/code.js",
+    "translation": "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+    "apk-fr": "https://github.com/PokeMiners/pogo_assets/blob/master/Texts/Latest%20APK/French.txt",
+    "max-report": "https://www.reddit.com/r/TheSilphRoad/comments/1qwo5cp/new_search_strings_for_max_move_levels/",
+    "trade": "https://pokemongo.com/news/trade-evolution?hl=en",
+    "evolution": "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1125-evolving-your-pokemon/",
+    "pumpkaboo": "https://www.reddit.com/r/TheSilphRoad/comments/qd1dnc/halloween_event_part_2_megathread/",
+    "phantump": "https://pokemongo.com/news/pokemon-go-world-championship-2023-pvp-basics",
+    "salandit": "https://pokemongo.com/news/team-go-rocket-takeover-rocket-retreat"
+  },
+  "entries": [
+    {
+      "id": "dex-ready",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "evolve checks resources, but its task/form checks are incomplete; evolvenew only checks direct entries.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "New Pokédex entries · ready now",
+            "fr": "Nouvelles entrées · prêtes maintenant"
+          },
+          "after": {
+            "en": "New entries · resource-ready candidates",
+            "fr": "Nouvelles entrées · ressources prêtes"
+          }
+        },
+        "desc": {
+          "before": {
+            "en": "Direct missing evolution and enough resources; verify any remaining buddy quest or special requirement.",
+            "fr": "Évolution directe manquante et ressources suffisantes; vérifie les quêtes ou conditions particulières restantes."
+          },
+          "after": {
+            "en": "Missing direct evolution with candy/item requirements met. Open the evolution screen: some quests or restricted forms can still block it.",
+            "fr": "Évolution directe manquante avec bonbons/objets disponibles. Ouvre la fiche : certaines quêtes ou formes restreintes peuvent encore bloquer l’évolution."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "evolve&evolvenew",
+        "fr": "évoluer&nouvelleévolution"
+      },
+      "recommendedQuery": {
+        "en": "evolve&evolvenew",
+        "fr": "évoluer&nouvelleévolution"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-all",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "All missing evolutions",
+            "fr": "Toutes les évolutions manquantes"
+          },
+          "after": {
+            "en": "Missing direct evolutions",
+            "fr": "Évolutions directes manquantes"
+          }
+        },
+        "desc": {
+          "before": {
+            "en": "Includes evolutions still requiring candy, items or other conditions. Does not look multiple stages ahead.",
+            "fr": "Inclut les évolutions qui demandent encore des bonbons, un objet ou une autre condition. Ne regarde pas plusieurs stades à l’avance."
+          },
+          "after": {
+            "en": "Direct evolutions missing from the main or Mega Pokédex. Resources may be missing and restricted forms can appear; it does not look two stages ahead.",
+            "fr": "Évolutions directes manquantes au Pokédex principal ou Méga. Des ressources peuvent manquer et des formes restreintes apparaître; ne regarde pas deux stades plus loin."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "evolvenew",
+        "fr": "nouvelleévolution"
+      },
+      "recommendedQuery": {
+        "en": "evolvenew",
+        "fr": "nouvelleévolution"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-strong",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Ready evolution candidates with strong overall IVs. Pick the best copy yourself.",
+            "fr": "Candidats prêts à évoluer avec de bons IV globaux. Choisis toi-même le meilleur exemplaire."
+          },
+          "after": {
+            "en": "3–4-star candidates for a missing direct evolution, with resources available. Check remaining evolution requirements and choose your best copy.",
+            "fr": "Candidats 3–4 étoiles à une évolution directe manquante, avec ressources disponibles. Vérifie les conditions restantes et choisis ton meilleur exemplaire."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "evolve&evolvenew&3*,4*",
+        "fr": "évoluer&nouvelleévolution&3*,4*"
+      },
+      "recommendedQuery": {
+        "en": "evolve&evolvenew&3*,4*",
+        "fr": "évoluer&nouvelleévolution&3*,4*"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-mega",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "megaevolve&evolvenew",
+        "fr": "mégaévolue&nouvelleévolution"
+      },
+      "recommendedQuery": {
+        "en": "megaevolve&evolvenew",
+        "fr": "mégaévolue&nouvelleévolution"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "mega-ready",
+      "action": "correct",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Enough Mega or Primal Energy at the moment. This is not necessarily a new Mega Pokédex entry.",
+            "fr": "Assez de Méga-Énergie ou Primo-Énergie pour l’instant. Pas nécessairement une nouvelle entrée."
+          },
+          "after": {
+            "en": "Eligible Mega Evolutions or Primal Reversions with enough energy. Check the displayed cost; an already active Mega may be omitted.",
+            "fr": "Méga-Évolutions ou Primo-Résurgences admissibles avec assez d’énergie. Vérifie le coût affiché; une Méga active peut être omise."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "megaevolve",
+        "fr": "mégaévolue"
+      },
+      "recommendedQuery": {
+        "en": "megaevolve",
+        "fr": "mégaévolue"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "mega-existing",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "mega1-",
+        "fr": "méga1-"
+      },
+      "recommendedQuery": {
+        "en": "mega1-",
+        "fr": "méga1-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "mega-zero",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "mega0 has a restricted domain; retain for this targeted purpose only. Do not use it in cleanup.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Eligible Pokémon with no Mega Level on this individual copy; the species may already be registered.",
+            "fr": "Pokémon admissibles sans Méga-Niveau sur cet exemplaire; l’espèce peut déjà être enregistrée."
+          },
+          "after": {
+            "en": "Mega-capable copies that have never Mega Evolved, with enough energy. This does not find ordinary Pokémon without a Mega Evolution.",
+            "fr": "Exemplaires pouvant méga-évoluer, jamais méga-évolués et avec assez d’énergie. Ne trouve pas les Pokémon ordinaires sans Méga-Évolution."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "megaevolve&mega0",
+        "fr": "mégaévolue&méga0"
+      },
+      "recommendedQuery": {
+        "en": "megaevolve&mega0",
+        "fr": "mégaévolue&méga0"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-item",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Candidates for item-based evolution. Inspect requirements before spending resources.",
+            "fr": "Candidats aux évolutions par objet. Vérifie les conditions avant de dépenser tes ressources."
+          },
+          "after": {
+            "en": "Item-evolution candidates. Some versions only return copies with enough candy and the required item; this is not a complete item shopping list.",
+            "fr": "Candidats à une évolution avec objet. Certaines versions exigent déjà les bonbons et l’objet; ce n’est pas une liste complète des objets manquants."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "item",
+        "fr": "objet"
+      },
+      "recommendedQuery": {
+        "en": "item",
+        "fr": "objet"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-quest",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "evolvequest",
+        "fr": "évolutionparquête"
+      },
+      "recommendedQuery": {
+        "en": "evolvequest",
+        "fr": "évolutionparquête"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-quest-new",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Focus your buddy evolution tasks on missing direct evolution entries.",
+            "fr": "Priorise les quêtes de copain qui mènent à une entrée d’évolution directe manquante."
+          },
+          "after": {
+            "en": "Evolution-task species with a missing direct evolution. For branching evolutions, verify that the task leads to the entry you need.",
+            "fr": "Espèces à quête d’évolution ayant une évolution directe manquante. Si plusieurs évolutions existent, vérifie que la quête mène à l’entrée voulue."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "evolvequest&evolvenew",
+        "fr": "évolutionparquête&nouvelleévolution"
+      },
+      "recommendedQuery": {
+        "en": "evolvequest&evolvenew",
+        "fr": "évolutionparquête&nouvelleévolution"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-trade",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Native tradeevolve is documented but currently omits traded individuals and earlier stages.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "Trade evolution species",
+            "fr": "Espèces à évolution par échange"
+          },
+          "after": {
+            "en": "Trade evolution · before trading",
+            "fr": "Évolution par échange · avant échange"
+          }
+        },
+        "desc": {
+          "before": {
+            "en": "Species eligible for discounted or free evolution after a trade.",
+            "fr": "Espèces admissibles à une évolution gratuite ou moins coûteuse après un échange."
+          },
+          "after": {
+            "en": "Immediate trade-evolution species. A documented game bug omits copies already received in a trade; use the separate already-traded recipe for those.",
+            "fr": "Espèces au stade d’évolution par échange. Un bogue documenté omet les exemplaires déjà reçus par échange; utilise la commande dédiée à ceux-ci."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "tradeevolve",
+        "fr": "évolutionparéchange"
+      },
+      "recommendedQuery": {
+        "en": "tradeevolve",
+        "fr": "évolutionparéchange"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-traded",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://pokemongo.com/news/trade-evolution?hl=en",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1125-evolving-your-pokemon/",
+        "https://www.reddit.com/r/TheSilphRoad/comments/qd1dnc/halloween_event_part_2_megathread/",
+        "https://pokemongo.com/news/pokemon-go-world-championship-2023-pvp-basics",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Replace contradictory tradeevolve&traded with a species-ID OR group and traded. Static species list is intentionally explicit.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "Already traded evolutions",
+            "fr": "Évolutions après échange"
+          },
+          "after": {
+            "en": "Already traded · 0-candy candidates",
+            "fr": "Déjà échangés · candidats à 0 bonbon"
+          }
+        },
+        "desc": {
+          "before": {
+            "en": "Traded Pokémon eligible for a candy discount. Verify the displayed evolution cost.",
+            "fr": "Pokémon échangés admissibles à une réduction de bonbons. Vérifie le coût affiché."
+          },
+          "after": {
+            "en": "Static list of the 10 direct trade-evolution species, already traded. Verify the 0-Candy evolve button; special forms or later additions need review.",
+            "fr": "Liste fixe des 10 espèces au stade d’évolution par échange, déjà échangées. Vérifie le bouton à 0 bonbon; les formes spéciales et futurs ajouts demandent une vérification."
+          }
+        },
+        "query": {
+          "before": {
+            "en": "tradeevolve&traded",
+            "fr": "évolutionparéchange&échangé"
+          },
+          "after": {
+            "en": "64,67,75,93,525,533,588,616,708,710&traded",
+            "fr": "64,67,75,93,525,533,588,616,708,710&échangé"
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "tradeevolve&traded",
+        "fr": "évolutionparéchange&échangé"
+      },
+      "recommendedQuery": {
+        "en": "64,67,75,93,525,533,588,616,708,710&traded",
+        "fr": "64,67,75,93,525,533,588,616,708,710&échangé"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-xp",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Ready to evolve, excluding favorites and tagged Pokémon. Check candy costs and use a Lucky Egg if useful.",
+            "fr": "Prêts à évoluer, hors favoris et tags. Vérifie les coûts en bonbons; utilise un Œuf Chance au besoin."
+          },
+          "after": {
+            "en": "Evolution candidates with resources, excluding favorites and tags. Review quests, forms and candy costs before an XP batch.",
+            "fr": "Candidats avec ressources pour évoluer, hors favoris et tags. Vérifie quêtes, formes et coûts en bonbons avant une séance XP."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "evolve&!favorite&!#",
+        "fr": "évoluer&!favoris&!#"
+      },
+      "recommendedQuery": {
+        "en": "evolve&!favorite&!#",
+        "fr": "évoluer&!favoris&!#"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "hundo",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Official 4* appraisal search; exact 45/45.",
+      "changes": {},
+      "originalQuery": {
+        "en": "4*",
+        "fr": "4*"
+      },
+      "recommendedQuery": {
+        "en": "4*",
+        "fr": "4*"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "nundo",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Three documented zero-stat bands intersect to exactly 0/0/0.",
+      "changes": {},
+      "originalQuery": {
+        "en": "0attack&0defense&0hp",
+        "fr": "0attaque&0défense&0pv"
+      },
+      "recommendedQuery": {
+        "en": "0attack&0defense&0hp",
+        "fr": "0attaque&0défense&0pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "unprotected-extremes",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Boolean identity (H OR A0) AND (H OR D0) AND (H OR HP0) gives hundo OR exact nundo; favorite exclusion is separate.",
+      "changes": {},
+      "originalQuery": {
+        "en": "4*,0attack&4*,0defense&4*,0hp&!favorite",
+        "fr": "4*,0attaque&4*,0défense&4*,0pv&!favoris"
+      },
+      "recommendedQuery": {
+        "en": "4*,0attack&4*,0defense&4*,0hp&!favorite",
+        "fr": "4*,0attaque&4*,0défense&4*,0pv&!favoris"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "shiny",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "shiny",
+        "fr": "chromatique"
+      },
+      "recommendedQuery": {
+        "en": "shiny",
+        "fr": "chromatique"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "shundo",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "shiny&4*",
+        "fr": "chromatique&4*"
+      },
+      "recommendedQuery": {
+        "en": "shiny&4*",
+        "fr": "chromatique&4*"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "shnundo",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Intersection of shiny and all three exact zero IV bands.",
+      "changes": {},
+      "originalQuery": {
+        "en": "shiny&0attack&0defense&0hp",
+        "fr": "chromatique&0attaque&0défense&0pv"
+      },
+      "recommendedQuery": {
+        "en": "shiny&0attack&0defense&0hp",
+        "fr": "chromatique&0attaque&0défense&0pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "legend",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "legendary,mythical,ultrabeast",
+        "fr": "légendaire,fabuleux,ultra-chimère"
+      },
+      "recommendedQuery": {
+        "en": "legendary,mythical,ultrabeast",
+        "fr": "légendaire,fabuleux,ultra-chimère"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "costume",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "costume",
+        "fr": "costume"
+      },
+      "recommendedQuery": {
+        "en": "costume",
+        "fr": "costume"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "background",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "background",
+        "fr": "fond"
+      },
+      "recommendedQuery": {
+        "en": "background",
+        "fr": "fond"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "sizes",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "xxs,xxl",
+        "fr": "xxs,xxl"
+      },
+      "recommendedQuery": {
+        "en": "xxs,xxl",
+        "fr": "xxs,xxl"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "max",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "dynamax,gigantamax",
+        "fr": "dynamax,gigamax"
+      },
+      "recommendedQuery": {
+        "en": "dynamax,gigantamax",
+        "fr": "dynamax,gigamax"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "max-all",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://www.reddit.com/r/TheSilphRoad/comments/1qwo5cp/new_search_strings_for_max_move_levels/"
+      ],
+      "evidence": "maxmove1- includes Max-eligible special forms omitted by dynamax,gigantamax.",
+      "changes": {},
+      "originalQuery": {
+        "en": "maxmove1-",
+        "fr": "capacitédynamax1-"
+      },
+      "recommendedQuery": {
+        "en": "maxmove1-",
+        "fr": "capacitédynamax1-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "shadow",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "shadow",
+        "fr": "obscur"
+      },
+      "recommendedQuery": {
+        "en": "shadow",
+        "fr": "obscur"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "purified",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "purified",
+        "fr": "purifié"
+      },
+      "recommendedQuery": {
+        "en": "purified",
+        "fr": "purifié"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "lucky",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "lucky",
+        "fr": "chanceux"
+      },
+      "recommendedQuery": {
+        "en": "lucky",
+        "fr": "chanceux"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "baby",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "eggsonly",
+        "fr": "oeufseulement"
+      },
+      "recommendedQuery": {
+        "en": "eggsonly",
+        "fr": "oeufseulement"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "fusion",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "fusion",
+        "fr": "fusion"
+      },
+      "recommendedQuery": {
+        "en": "fusion",
+        "fr": "fusion"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "stars-good",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "3* means37–44; 4* means45.",
+      "changes": {},
+      "originalQuery": {
+        "en": "3*,4*",
+        "fr": "3*,4*"
+      },
+      "recommendedQuery": {
+        "en": "3*,4*",
+        "fr": "3*,4*"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "stars-low",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "0*+1*+2* covers totals0–36, including nundos.",
+      "changes": {},
+      "originalQuery": {
+        "en": "0*,1*,2*",
+        "fr": "0*,1*,2*"
+      },
+      "recommendedQuery": {
+        "en": "0*,1*,2*",
+        "fr": "0*,1*,2*"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "iv90-review",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "All IV bands 11–15 include every total ≥41, plus totals as low as33.",
+      "changes": {},
+      "originalQuery": {
+        "en": "3-4attack&3-4defense&3-4hp",
+        "fr": "3-4attaque&3-4défense&3-4pv"
+      },
+      "recommendedQuery": {
+        "en": "3-4attack&3-4defense&3-4hp",
+        "fr": "3-4attaque&3-4défense&3-4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "iv95-review",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "At least one15 and all stats11–15 includes every total≥43, plus lower totals.",
+      "changes": {},
+      "originalQuery": {
+        "en": "3-4attack&3-4defense&3-4hp&4attack,4defense,4hp",
+        "fr": "3-4attaque&3-4défense&3-4pv&4attaque,4défense,4pv"
+      },
+      "recommendedQuery": {
+        "en": "3-4attack&3-4defense&3-4hp&4attack,4defense,4hp",
+        "fr": "3-4attaque&3-4défense&3-4pv&4attaque,4défense,4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "iv91-exactsubset",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "At least two15s and a third≥11 guarantees total≥41, but omits high-IV spreads without two15s.",
+      "changes": {},
+      "originalQuery": {
+        "en": "3-4attack&3-4defense&3-4hp&4attack,4defense&4attack,4hp&4defense,4hp",
+        "fr": "3-4attaque&3-4défense&3-4pv&4attaque,4défense&4attaque,4pv&4défense,4pv"
+      },
+      "recommendedQuery": {
+        "en": "3-4attack&3-4defense&3-4hp&4attack,4defense&4attack,4hp&4defense,4hp",
+        "fr": "3-4attaque&3-4défense&3-4pv&4attaque,4défense&4attaque,4pv&4défense,4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "atk-perfect",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "4attack",
+        "fr": "4attaque"
+      },
+      "recommendedQuery": {
+        "en": "4attack",
+        "fr": "4attaque"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "purify-hundo",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Bands cannot isolate13 or14; this positive-range shortlist is intentionally broader.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Broad shortlist. Purification adds 2 IV points per stat (capped at 15); verify all three are at least 13. Shadows can be stronger in raids.",
+            "fr": "Présélection large. La purification ajoute 2 points par IV (max. 15); vérifie que les trois sont au moins à 13. Les Obscurs peuvent être meilleurs en raid."
+          },
+          "after": {
+            "en": "Broad shortlist with every IV at least 11. Manually verify all three are at least 13 for a potential purified hundo; this is not a recommendation to purify.",
+            "fr": "Présélection large avec chaque IV à au moins 11. Vérifie manuellement que les trois sont à au moins 13 pour un hundo purifié potentiel; ce n’est pas une recommandation de purifier."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "shadow&3-4attack&3-4defense&3-4hp",
+        "fr": "obscur&3-4attaque&3-4défense&3-4pv"
+      },
+      "recommendedQuery": {
+        "en": "shadow&3-4attack&3-4defense&3-4hp",
+        "fr": "obscur&3-4attaque&3-4défense&3-4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "lucky-good",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Valid all-stats11–15 filter, often redundant for Lucky Pokémon; no exact high-percent guarantee.",
+      "changes": {},
+      "originalQuery": {
+        "en": "lucky&3-4attack&3-4defense&3-4hp",
+        "fr": "chanceux&3-4attaque&3-4défense&3-4pv"
+      },
+      "recommendedQuery": {
+        "en": "lucky&3-4attack&3-4defense&3-4hp",
+        "fr": "chanceux&3-4attaque&3-4défense&3-4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "today-good",
+      "action": "correct",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "Today’s good or shiny catches",
+            "fr": "Bonnes captures ou chromatiques du jour"
+          },
+          "after": {
+            "en": "Last 24 hours · good IVs or shiny",
+            "fr": "Dernières 24 h · bons IV ou chromatique"
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "age0&3*,4*,shiny",
+        "fr": "âge0&3*,4*,chromatique"
+      },
+      "recommendedQuery": {
+        "en": "age0&3*,4*,shiny",
+        "fr": "âge0&3*,4*,chromatique"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dupes",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "count uses total copies per national Pokédex number, with forms pooled.",
+      "changes": {},
+      "originalQuery": {
+        "en": "count2-&!favorite",
+        "fr": "total2-&!favoris"
+      },
+      "recommendedQuery": {
+        "en": "count2-&!favorite",
+        "fr": "total2-&!favoris"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "many",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "count5- uses the entire stored species count, not the count after other clauses.",
+      "changes": {},
+      "originalQuery": {
+        "en": "count5-&!favorite",
+        "fr": "total5-&!favoris"
+      },
+      "recommendedQuery": {
+        "en": "count5-&!favorite",
+        "fr": "total5-&!favoris"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "single",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "count1 treats forms sharing one national number as the same species.",
+      "changes": {},
+      "originalQuery": {
+        "en": "count1",
+        "fr": "total1"
+      },
+      "recommendedQuery": {
+        "en": "count1",
+        "fr": "total1"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "today",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "age0 is a rolling24-hour interval, not today’s calendar date.",
+      "changes": {},
+      "originalQuery": {
+        "en": "age0",
+        "fr": "âge0"
+      },
+      "recommendedQuery": {
+        "en": "age0",
+        "fr": "âge0"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "week",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "age0-6 means under7 completed24-hour periods.",
+      "changes": {},
+      "originalQuery": {
+        "en": "age0-6",
+        "fr": "âge0-6"
+      },
+      "recommendedQuery": {
+        "en": "age0-6",
+        "fr": "âge0-6"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "untagged",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "!#",
+        "fr": "!#"
+      },
+      "recommendedQuery": {
+        "en": "!#",
+        "fr": "!#"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "tagged",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "#",
+        "fr": "#"
+      },
+      "recommendedQuery": {
+        "en": "#",
+        "fr": "#"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "favorite",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "favorite",
+        "fr": "favoris"
+      },
+      "recommendedQuery": {
+        "en": "favorite",
+        "fr": "favoris"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "keep-tag",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Create a tag named KEEP first, then use this command to find it. Tag names are user-defined and case-insensitive.",
+            "fr": "Crée d’abord un tag nommé KEEP, puis utilise ce filtre. Les noms de tags sont personnalisés et insensibles à la casse."
+          },
+          "after": {
+            "en": "Create a tag named KEEP first. # searches tag names by prefix, so matching longer tag names may also appear. Custom tag names are not translated.",
+            "fr": "Crée d’abord un tag KEEP. # cherche le début des noms de tags; des noms plus longs peuvent aussi correspondre. Les tags personnalisés ne sont pas traduits."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "#KEEP",
+        "fr": "#KEEP"
+      },
+      "recommendedQuery": {
+        "en": "#KEEP",
+        "fr": "#KEEP"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "old",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "age365- uses whole elapsed days.",
+      "changes": {},
+      "originalQuery": {
+        "en": "age365-",
+        "fr": "âge365-"
+      },
+      "recommendedQuery": {
+        "en": "age365-",
+        "fr": "âge365-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "pvp-great",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "IV/CP heuristic only; current CP does not predict evolved CP or a species-specific PvP rank.",
+      "changes": {},
+      "originalQuery": {
+        "en": "cp-1500&0-1attack&3-4defense&3-4hp",
+        "fr": "pc-1500&0-1attaque&3-4défense&3-4pv"
+      },
+      "recommendedQuery": {
+        "en": "cp-1500&0-1attack&3-4defense&3-4hp",
+        "fr": "pc-1500&0-1attaque&3-4défense&3-4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "pvp-ultra",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Same heuristic at≤2500CP; not an exhaustive PvP screen.",
+      "changes": {},
+      "originalQuery": {
+        "en": "cp-2500&0-1attack&3-4defense&3-4hp",
+        "fr": "pc-2500&0-1attaque&3-4défense&3-4pv"
+      },
+      "recommendedQuery": {
+        "en": "cp-2500&0-1attack&3-4defense&3-4hp",
+        "fr": "pc-2500&0-1attaque&3-4défense&3-4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "pvp-little",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "CP limit only; format eligibility requires separate rules.",
+      "changes": {},
+      "originalQuery": {
+        "en": "cp-500",
+        "fr": "pc-500"
+      },
+      "recommendedQuery": {
+        "en": "cp-500",
+        "fr": "pc-500"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "pvp-tag",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Create a PvP tag for verified battle candidates; the cleanup builder excludes all tagged Pokémon.",
+            "fr": "Crée un tag PvP pour les candidats confirmés; le générateur de ménage exclut tous les Pokémon identifiés."
+          },
+          "after": {
+            "en": "Create a PvP tag for battle candidates you have checked. Prefix matches may include other PvP… tags; the cleanup builder excludes all tagged Pokémon.",
+            "fr": "Crée un tag PvP pour les candidats que tu as vérifiés. Les tags commençant par PvP peuvent aussi apparaître; le générateur exclut tous les Pokémon ayant un tag."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "#PvP",
+        "fr": "#PvP"
+      },
+      "recommendedQuery": {
+        "en": "#PvP",
+        "fr": "#PvP"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "raid-good",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "A stat shortlist, not raid damage or Master League viability.",
+      "changes": {},
+      "originalQuery": {
+        "en": "4attack&3-4defense&3-4hp",
+        "fr": "4attaque&3-4défense&3-4pv"
+      },
+      "recommendedQuery": {
+        "en": "4attack&3-4defense&3-4hp",
+        "fr": "4attaque&3-4défense&3-4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "raid-fire",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Species type, at least one move type and attackIV; no DPS or optimal moveset test.",
+      "changes": {},
+      "originalQuery": {
+        "en": "fire&@fire&4attack",
+        "fr": "feu&@feu&4attaque"
+      },
+      "recommendedQuery": {
+        "en": "fire&@fire&4attack",
+        "fr": "feu&@feu&4attaque"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "legacy",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "@special",
+        "fr": "@spécial"
+      },
+      "recommendedQuery": {
+        "en": "@special",
+        "fr": "@spécial"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "frustration",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Documented move-name filtering, combined with shadow status.",
+      "changes": {},
+      "originalQuery": {
+        "en": "shadow&@frustration",
+        "fr": "obscur&@frustration"
+      },
+      "recommendedQuery": {
+        "en": "shadow&@frustration",
+        "fr": "obscur&@frustration"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "charged2",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Original community author documents the internal move_name_0000 empty-slot placeholder and its inverse.",
+      "changes": {},
+      "originalQuery": {
+        "en": "!@3move_name_0000",
+        "fr": "!@3move_name_0000"
+      },
+      "recommendedQuery": {
+        "en": "!@3move_name_0000",
+        "fr": "!@3move_name_0000"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "weather",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Move weather boost uses current local conditions, not weather at capture.",
+      "changes": {},
+      "originalQuery": {
+        "en": "@weather",
+        "fr": "@météo"
+      },
+      "recommendedQuery": {
+        "en": "@weather",
+        "fr": "@météo"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "xl-invest",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Individuals powered up beyond level 40 with XL Candy. Does not capture every Stardust investment.",
+            "fr": "Exemplaires rechargés au-delà du niveau 40 avec des Bonbons L. Ne couvre pas toutes les dépenses de Poussières Étoile."
+          },
+          "after": {
+            "en": "Powered past level 40 with XL Candy; temporary Best Buddy or Mega boosts do not count. Lower-level Stardust investments are not covered.",
+            "fr": "Rechargés au-delà du niveau 40 avec des bonbons L; les bonus temporaires de Meilleur copain ou Méga ne comptent pas. Les investissements à plus bas niveau sont omis."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "candyxl",
+        "fr": "bonbonl"
+      },
+      "recommendedQuery": {
+        "en": "candyxl",
+        "fr": "bonbonl"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "hyper",
+      "action": "correct",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Active training only, not necessarily completed training.",
+            "fr": "Entraînement actif seulement, pas nécessairement les entraînements terminés."
+          },
+          "after": {
+            "en": "Currently undergoing Hyper Training only. Completed training is not identified by this keyword; favorite or tag those copies yourself.",
+            "fr": "Entraînement Ultime en cours seulement. Ce mot-clé n’identifie pas les entraînements terminés; mets ces exemplaires en favoris ou ajoute un tag."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "hypertraining",
+        "fr": "entraînementultime"
+      },
+      "recommendedQuery": {
+        "en": "hypertraining",
+        "fr": "entraînementultime"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "defender",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Official keyword concerns Gym deployment.",
+      "changes": {},
+      "originalQuery": {
+        "en": "defender",
+        "fr": "défenseur"
+      },
+      "recommendedQuery": {
+        "en": "defender",
+        "fr": "défenseur"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "buddy-history",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "buddy1- covers past/current buddy status; source reports occasional client-load failure.",
+      "changes": {},
+      "originalQuery": {
+        "en": "buddy1-",
+        "fr": "copain1-"
+      },
+      "recommendedQuery": {
+        "en": "buddy1-",
+        "fr": "copain1-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "trade-local",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Review list, not eligibility checker. count and !# are community-documented.",
+      "changes": {},
+      "originalQuery": {
+        "en": "count2-&!traded&!favorite&!#&!shiny&!legendary&!mythical&!ultrabeast",
+        "fr": "total2-&!échangé&!favoris&!#&!chromatique&!légendaire&!fabuleux&!ultra-chimère"
+      },
+      "recommendedQuery": {
+        "en": "count2-&!traded&!favorite&!#&!shiny&!legendary&!mythical&!ultrabeast",
+        "fr": "total2-&!échangé&!favoris&!#&!chromatique&!légendaire&!fabuleux&!ultra-chimère"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "trade-distance",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Distance is relative to current location, not between the two Pokémon in an eventual trade.",
+      "changes": {},
+      "originalQuery": {
+        "en": "distance100-&!traded",
+        "fr": "distance100-&!échangé"
+      },
+      "recommendedQuery": {
+        "en": "distance100-&!traded",
+        "fr": "distance100-&!échangé"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "trade-older",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Catches at least 365 days old. Older catches can have a higher Lucky trade chance; guarantees have separate rules and limits.",
+            "fr": "Captures âgées d’au moins 365 jours. L’âge peut augmenter les chances d’un échange chanceux; les garanties ont d’autres règles et limites."
+          },
+          "after": {
+            "en": "Untraded catches at least 365 days old. Review sentimental value and current Lucky trade rules before trading.",
+            "fr": "Captures jamais échangées et âgées d’au moins 365 jours. Vérifie la valeur sentimentale et les règles actuelles des échanges chanceux."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "age365-&!traded",
+        "fr": "âge365-&!échangé"
+      },
+      "recommendedQuery": {
+        "en": "age365-&!traded",
+        "fr": "âge365-&!échangé"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "trade-not",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Negating traded does not override other trade restrictions.",
+      "changes": {},
+      "originalQuery": {
+        "en": "!traded",
+        "fr": "!échangé"
+      },
+      "recommendedQuery": {
+        "en": "!traded",
+        "fr": "!échangé"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "trade-done",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1125-evolving-your-pokemon/"
+      ],
+      "evidence": "Official traded keyword; received Pokémon cannot be traded again.",
+      "changes": {},
+      "originalQuery": {
+        "en": "traded",
+        "fr": "échangé"
+      },
+      "recommendedQuery": {
+        "en": "traded",
+        "fr": "échangé"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "name",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Name and nickname search can share matches.",
+      "changes": {},
+      "originalQuery": {
+        "en": "Pikachu",
+        "fr": "Pikachu"
+      },
+      "recommendedQuery": {
+        "en": "Pikachu",
+        "fr": "Pikachu"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "family",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Official +name; localized species names verified.",
+      "changes": {},
+      "originalQuery": {
+        "en": "+Eevee",
+        "fr": "+Évoli"
+      },
+      "recommendedQuery": {
+        "en": "+Eevee",
+        "fr": "+Évoli"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-number",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Bare national index; # would be interpreted as a tag.",
+      "changes": {},
+      "originalQuery": {
+        "en": "25",
+        "fr": "25"
+      },
+      "recommendedQuery": {
+        "en": "25",
+        "fr": "25"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "kanto",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Official region keyword; regional variants are not necessarily included under their original region.",
+      "changes": {},
+      "originalQuery": {
+        "en": "kanto",
+        "fr": "kanto"
+      },
+      "recommendedQuery": {
+        "en": "kanto",
+        "fr": "kanto"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "type",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "water",
+        "fr": "eau"
+      },
+      "recommendedQuery": {
+        "en": "water",
+        "fr": "eau"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "move-type",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "@type checks attacks regardless of the species type.",
+      "changes": {},
+      "originalQuery": {
+        "en": "@water",
+        "fr": "@eau"
+      },
+      "recommendedQuery": {
+        "en": "@water",
+        "fr": "@eau"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "fast-type",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "@1 is Fast Attack; @2/@3 are first/second Charged Attack.",
+      "changes": {},
+      "originalQuery": {
+        "en": "@1water",
+        "fr": "@1eau"
+      },
+      "recommendedQuery": {
+        "en": "@1water",
+        "fr": "@1eau"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "cp",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Inclusive numerical range follows the CP keyword.",
+      "changes": {},
+      "originalQuery": {
+        "en": "cp1500-2500",
+        "fr": "pc1500-2500"
+      },
+      "recommendedQuery": {
+        "en": "cp1500-2500",
+        "fr": "pc1500-2500"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "hp",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Maximum HP, independent of current damage.",
+      "changes": {},
+      "originalQuery": {
+        "en": "hp200-",
+        "fr": "pv200-"
+      },
+      "recommendedQuery": {
+        "en": "hp200-",
+        "fr": "pv200-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "year",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "year2016",
+        "fr": "année2016"
+      },
+      "recommendedQuery": {
+        "en": "year2016",
+        "fr": "année2016"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "raid",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Encounter-source tracking is historically incomplete; not all old raids are returned.",
+      "changes": {},
+      "originalQuery": {
+        "en": "raid",
+        "fr": "raid"
+      },
+      "recommendedQuery": {
+        "en": "raid",
+        "fr": "raid"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "research",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Pokémon obtained through research encounters. Older encounter history may be incomplete.",
+            "fr": "Pokémon obtenus lors d’études. L’historique ancien peut être incomplet."
+          },
+          "after": {
+            "en": "Research-origin encounters. Recorded history is limited; some newer social reward encounters can also be included.",
+            "fr": "Rencontres issues d’études. L’historique enregistré est limité; certaines récompenses sociales récentes peuvent aussi être incluses."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "research",
+        "fr": "étude"
+      },
+      "recommendedQuery": {
+        "en": "research",
+        "fr": "étude"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "hatched",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Official hatched keyword, with incomplete historical provenance for very old records.",
+      "changes": {},
+      "originalQuery": {
+        "en": "hatched",
+        "fr": "éclos"
+      },
+      "recommendedQuery": {
+        "en": "hatched",
+        "fr": "éclos"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "candy",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "French uses the untranslated countcandy token in current in-game translation data. totalbonbon is unsupported.",
+      "changes": {
+        "query": {
+          "before": {
+            "en": "countcandy400-",
+            "fr": "totalbonbon400-"
+          },
+          "after": {
+            "en": "countcandy400-",
+            "fr": "countcandy400-"
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "countcandy400-",
+        "fr": "totalbonbon400-"
+      },
+      "recommendedQuery": {
+        "en": "countcandy400-",
+        "fr": "countcandy400-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "friend-interact",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Friends-list scope; interaction not yet recorded today.",
+      "changes": {},
+      "originalQuery": {
+        "en": "interactable",
+        "fr": "interaction"
+      },
+      "recommendedQuery": {
+        "en": "interactable",
+        "fr": "interaction"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "friend-gift",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Friends-list scope; gift can currently be sent, not necessarily opened today.",
+      "changes": {},
+      "originalQuery": {
+        "en": "giftable",
+        "fr": "cadeau"
+      },
+      "recommendedQuery": {
+        "en": "giftable",
+        "fr": "cadeau"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "friend-lucky",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Same localized keyword as Lucky Pokémon, different search scope.",
+      "changes": {},
+      "originalQuery": {
+        "en": "lucky",
+        "fr": "chanceux"
+      },
+      "recommendedQuery": {
+        "en": "lucky",
+        "fr": "chanceux"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "friend-best",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Numeric friendship range; user must paste into Friends, not storage.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Best or Forever Friends (levels 4–5).",
+            "fr": "Meilleurs amis ou amis pour toujours (niveaux 4–5)."
+          },
+          "after": {
+            "en": "Friendship level 4 or higher: Best Friends and any later level. Use this in the Friends list.",
+            "fr": "Niveau d’amitié 4 ou plus : Meilleurs amis et niveaux suivants. À utiliser dans la liste d’amis."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "friendlevel4-",
+        "fr": "niveauamitié4-"
+      },
+      "recommendedQuery": {
+        "en": "friendlevel4-",
+        "fr": "niveauamitié4-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-ui-type",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Actual Pokédex accepts a type/name/exact index, not storage Boolean strings.",
+      "changes": {},
+      "originalQuery": {
+        "en": "water",
+        "fr": "eau"
+      },
+      "recommendedQuery": {
+        "en": "water",
+        "fr": "eau"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-blocked",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "Missing evolutions · blocked",
+            "fr": "Évolutions manquantes · bloquées"
+          },
+          "after": {
+            "en": "Missing entries · resources to check",
+            "fr": "Entrées manquantes · ressources à vérifier"
+          }
+        },
+        "desc": {
+          "before": {
+            "en": "Find what still needs resources or prerequisites. Some special quests are not fully checked.",
+            "fr": "Repère les ressources ou conditions manquantes. Certaines quêtes ne sont pas entièrement vérifiées."
+          },
+          "after": {
+            "en": "A missing direct evolution that does not match evolve. Useful for resource planning, but some special quests are ignored and will not appear here.",
+            "fr": "Évolution directe manquante qui ne correspond pas à évoluer. Utile pour les ressources; certaines quêtes ignorées par le jeu n’apparaîtront pas ici."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "evolvenew&!evolve",
+        "fr": "nouvelleévolution&!évoluer"
+      },
+      "recommendedQuery": {
+        "en": "evolvenew&!evolve",
+        "fr": "nouvelleévolution&!évoluer"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-item-new",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Spend evolution items on missing entries first. Check the exact result.",
+            "fr": "Utilise les objets pour les entrées manquantes en priorité. Vérifie le résultat."
+          },
+          "after": {
+            "en": "An item-evolution candidate with a missing direct entry. It may require enough candy/item already; verify which branch fills your Pokédex.",
+            "fr": "Candidat à une évolution par objet avec une entrée directe manquante. Les bonbons/l’objet peuvent déjà être exigés; vérifie quelle branche complète ton Pokédex."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "item&evolvenew",
+        "fr": "objet&nouvelleévolution"
+      },
+      "recommendedQuery": {
+        "en": "item&evolvenew",
+        "fr": "objet&nouvelleévolution"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-free-new",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://pokemongo.com/news/trade-evolution?hl=en",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1125-evolving-your-pokemon/",
+        "https://www.reddit.com/r/TheSilphRoad/comments/qd1dnc/halloween_event_part_2_megathread/",
+        "https://pokemongo.com/news/pokemon-go-world-championship-2023-pvp-basics",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Same species-ID workaround; evolvenew still has restricted-form limitations.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "Free trade evolution · new entry",
+            "fr": "Évolution gratuite après échange · nouveauté"
+          },
+          "after": {
+            "en": "0-candy evolution · missing entry candidates",
+            "fr": "Évolution à 0 bonbon · entrée manquante"
+          }
+        },
+        "desc": {
+          "before": {
+            "en": "Check for a zero-candy direct evolution that fills a dex entry.",
+            "fr": "Vérifie si une évolution directe gratuite complète une entrée du Pokédex."
+          },
+          "after": {
+            "en": "Already-traded copies from the 10 direct trade-evolution species, with a missing direct entry. Confirm the target and 0-Candy cost on the evolution screen.",
+            "fr": "Exemplaires déjà échangés des 10 espèces à évolution par échange, avec une entrée directe manquante. Confirme la cible et le coût de 0 bonbon sur la fiche."
+          }
+        },
+        "query": {
+          "before": {
+            "en": "tradeevolve&traded&evolvenew",
+            "fr": "évolutionparéchange&échangé&nouvelleévolution"
+          },
+          "after": {
+            "en": "64,67,75,93,525,533,588,616,708,710&traded&evolvenew",
+            "fr": "64,67,75,93,525,533,588,616,708,710&échangé&nouvelleévolution"
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "tradeevolve&traded&evolvenew",
+        "fr": "évolutionparéchange&échangé&nouvelleévolution"
+      },
+      "recommendedQuery": {
+        "en": "64,67,75,93,525,533,588,616,708,710&traded&evolvenew",
+        "fr": "64,67,75,93,525,533,588,616,708,710&échangé&nouvelleévolution"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dex-xp-known",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "evolve&!evolvenew&count2-&!favorite&!#",
+        "fr": "évoluer&!nouvelleévolution&total2-&!favoris&!#"
+      },
+      "recommendedQuery": {
+        "en": "evolve&!evolvenew&count2-&!favorite&!#",
+        "fr": "évoluer&!nouvelleévolution&total2-&!favoris&!#"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "candy-farm",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Ordinary buddy-candy distance, without excited-buddy/event modifiers.",
+      "changes": {},
+      "originalQuery": {
+        "en": "evolvenew&candykm1",
+        "fr": "nouvelleévolution&kmbonbon1"
+      },
+      "recommendedQuery": {
+        "en": "evolvenew&candykm1",
+        "fr": "nouvelleévolution&kmbonbon1"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "rare-unstarred",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {},
+      "originalQuery": {
+        "en": "shiny,legendary,mythical,ultrabeast,costume,background,xxs,xxl&!favorite",
+        "fr": "chromatique,légendaire,fabuleux,ultra-chimère,costume,fond,xxs,xxl&!favoris"
+      },
+      "recommendedQuery": {
+        "en": "shiny,legendary,mythical,ultrabeast,costume,background,xxs,xxl&!favorite",
+        "fr": "chromatique,légendaire,fabuleux,ultra-chimère,costume,fond,xxs,xxl&!favoris"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "apex",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Original-community provenance workaround, not a native Apex keyword.",
+      "changes": {},
+      "originalQuery": {
+        "en": "249-250&shadow,purified&research",
+        "fr": "249-250&obscur,purifié&étude"
+      },
+      "recommendedQuery": {
+        "en": "249-250&shadow,purified&research",
+        "fr": "249-250&obscur,purifié&étude"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "bg-local",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://github.com/PokeMiners/pogo_assets/blob/master/Texts/Latest%20APK/French.txt"
+      ],
+      "evidence": "Official French help incorrectly differs (fondlieu); original translator and independently extracted APK both say fonddelieu. Retain actual game token.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Find location-specific catch backgrounds.",
+            "fr": "Retrouve les fonds associés à un lieu."
+          },
+          "after": {
+            "en": "Location-based catch backgrounds. French uses fonddelieu in extracted game data, despite a conflicting spelling in the help page.",
+            "fr": "Fonds liés au lieu de capture. Les données du jeu utilisent fonddelieu, malgré une graphie différente dans la page d’aide."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "locationbackground",
+        "fr": "fonddelieu"
+      },
+      "recommendedQuery": {
+        "en": "locationbackground",
+        "fr": "fonddelieu"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "bg-global",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Original researcher documents specialbackground separately from locationbackground.",
+      "changes": {},
+      "originalQuery": {
+        "en": "specialbackground",
+        "fr": "fondspécial"
+      },
+      "recommendedQuery": {
+        "en": "specialbackground",
+        "fr": "fondspécial"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "origin-photo",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Snapshot encounter provenance; old history can be missing.",
+      "changes": {},
+      "originalQuery": {
+        "en": "snapshot",
+        "fr": "photo"
+      },
+      "recommendedQuery": {
+        "en": "snapshot",
+        "fr": "photo"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "origin-gbl",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "GBL reward provenance; old history can be missing.",
+      "changes": {},
+      "originalQuery": {
+        "en": "gbl",
+        "fr": "lgc"
+      },
+      "recommendedQuery": {
+        "en": "gbl",
+        "fr": "lgc"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "origin-remote",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Remote raid provenance; old history can be missing.",
+      "changes": {},
+      "originalQuery": {
+        "en": "remoteraid",
+        "fr": "raidàdistance"
+      },
+      "recommendedQuery": {
+        "en": "remoteraid",
+        "fr": "raidàdistance"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "origin-wild",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Excluding known provenance categories cannot prove wild origin; other or untracked encounters remain.",
+      "changes": {},
+      "originalQuery": {
+        "en": "!raid&!hatched&!research&!gbl&!rocket&!snapshot&!traded",
+        "fr": "!raid&!éclos&!étude&!lgc&!rocket&!photo&!échangé"
+      },
+      "recommendedQuery": {
+        "en": "!raid&!hatched&!research&!gbl&!rocket&!snapshot&!traded",
+        "fr": "!raid&!éclos&!étude&!lgc&!rocket&!photo&!échangé"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "iv-double-perfect",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Three pairwise OR clauses are true iff at least two stats are15.",
+      "changes": {},
+      "originalQuery": {
+        "en": "4attack,4defense&4attack,4hp&4defense,4hp",
+        "fr": "4attaque,4défense&4attaque,4pv&4défense,4pv"
+      },
+      "recommendedQuery": {
+        "en": "4attack,4defense&4attack,4hp&4defense,4hp",
+        "fr": "4attaque,4défense&4attaque,4pv&4défense,4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "iv-1515",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Exact attack15, defense15, HP11–14 gives totals41–44 of45.",
+      "changes": {},
+      "originalQuery": {
+        "en": "4attack&4defense&3hp",
+        "fr": "4attaque&4défense&3pv"
+      },
+      "recommendedQuery": {
+        "en": "4attack&4defense&3hp",
+        "fr": "4attaque&4défense&3pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "pvp-zero",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "0attack plus high bulk is a heuristic, not a PvP ranking.",
+      "changes": {},
+      "originalQuery": {
+        "en": "0attack&3-4defense&3-4hp",
+        "fr": "0attaque&3-4défense&3-4pv"
+      },
+      "recommendedQuery": {
+        "en": "0attack&3-4defense&3-4hp",
+        "fr": "0attaque&3-4défense&3-4pv"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "iv-perfect-atk-shadow",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Shadow+attack15 exact intersection; battle usefulness remains a separate assessment.",
+      "changes": {},
+      "originalQuery": {
+        "en": "shadow&4attack",
+        "fr": "obscur&4attaque"
+      },
+      "recommendedQuery": {
+        "en": "shadow&4attack",
+        "fr": "obscur&4attaque"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "keep-unique",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "count1 cannot detect a unique costume or regional form among duplicates.",
+      "changes": {},
+      "originalQuery": {
+        "en": "count1&!favorite&!#",
+        "fr": "total1&!favoris&!#"
+      },
+      "recommendedQuery": {
+        "en": "count1&!favorite&!#",
+        "fr": "total1&!favoris&!#"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "dup-crowded",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "count10- includes every matching copy; it cannot automatically preserve a best copy.",
+      "changes": {},
+      "originalQuery": {
+        "en": "count10-&!favorite&!#",
+        "fr": "total10-&!favoris&!#"
+      },
+      "recommendedQuery": {
+        "en": "count10-&!favorite&!#",
+        "fr": "total10-&!favoris&!#"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "locked-second",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Positive internal empty-slot search is the complement of the documented unlocked-slot workaround.",
+      "changes": {},
+      "originalQuery": {
+        "en": "@3move_name_0000",
+        "fr": "@3move_name_0000"
+      },
+      "recommendedQuery": {
+        "en": "@3move_name_0000",
+        "fr": "@3move_name_0000"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "adventure",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Bare adventureeffect keyword is documented by original researcher; do not prefix @.",
+      "changes": {},
+      "originalQuery": {
+        "en": "adventureeffect",
+        "fr": "effetaventure"
+      },
+      "recommendedQuery": {
+        "en": "adventureeffect",
+        "fr": "effetaventure"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "max-heal-missing",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://www.reddit.com/r/TheSilphRoad/comments/1qwo5cp/new_search_strings_for_max_move_levels/"
+      ],
+      "evidence": "Negated Max-move ranges use normal complement semantics; initial maxmove1- restricts to Max-eligible forms.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Identify Max-eligible Pokémon missing their healing move.",
+            "fr": "Repère les Pokémon admissibles aux combats Max sans capacité de soin."
+          },
+          "after": {
+            "en": "Max Battle candidates with no unlocked Max Spirit. Check that the individual form can learn it before investing.",
+            "fr": "Candidats aux combats Max sans Régémax débloqué. Vérifie que la forme peut l’apprendre avant d’investir."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "maxmove1-&!maxspirit1-",
+        "fr": "capacitédynamax1-&!régémax1-"
+      },
+      "recommendedQuery": {
+        "en": "maxmove1-&!maxspirit1-",
+        "fr": "capacitédynamax1-&!régémax1-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "max-shield-missing",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://www.reddit.com/r/TheSilphRoad/comments/1qwo5cp/new_search_strings_for_max_move_levels/"
+      ],
+      "evidence": "Normal complement semantics confirmed firsthand; capability to unlock still needs form review.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Find potential tanks with their shield move still locked.",
+            "fr": "Repère les tanks potentiels dont la capacité de protection est verrouillée."
+          },
+          "after": {
+            "en": "Max Battle candidates with no unlocked Max Guard. Check that the individual form can learn it before investing.",
+            "fr": "Candidats aux combats Max sans Gardomax débloqué. Vérifie que la forme peut l’apprendre avant d’investir."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "maxmove1-&!maxguard1-",
+        "fr": "capacitédynamax1-&!gardomax1-"
+      },
+      "recommendedQuery": {
+        "en": "maxmove1-&!maxguard1-",
+        "fr": "capacitédynamax1-&!gardomax1-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "max-level3",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://www.reddit.com/r/TheSilphRoad/comments/1qwo5cp/new_search_strings_for_max_move_levels/"
+      ],
+      "evidence": "Remove unneeded claim that level3 is universally maxed out; query finds level3 only.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Find maxed-out typed Max Attacks, not necessarily maxed-out Guard or Spirit.",
+            "fr": "Trouve les attaques Max de type au niveau 3, indépendamment de Gardomax et Régémax."
+          },
+          "after": {
+            "en": "Typed Max Attack at level 3. Max Guard and Max Spirit have separate levels.",
+            "fr": "Capacité Dynamax offensive de type au niveau 3. Gardomax et Régémax ont des niveaux distincts."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "maxmove3",
+        "fr": "capacitédynamax3"
+      },
+      "recommendedQuery": {
+        "en": "maxmove3",
+        "fr": "capacitédynamax3"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "counter-ice",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Keep lesser-known >type syntax with precise second-charged-slot limitation.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "Moves strong against Ice",
+            "fr": "Attaques efficaces contre Glace"
+          },
+          "after": {
+            "en": "Strong against Ice · partial moves check",
+            "fr": "Efficace contre Glace · attaques partielles"
+          }
+        },
+        "desc": {
+          "before": {
+            "en": "Find moves super effective against pure Ice. Dual types and damage output need review.",
+            "fr": "Trouve les attaques super efficaces contre le type Glace seul. Vérifie les doubles types et les dégâts."
+          },
+          "after": {
+            "en": "Super-effective Fast Attack or first Charged Attack against pure Ice. A documented bug ignores the second Charged Attack; this is not a full counter ranking.",
+            "fr": "Attaque immédiate ou première chargée super efficace contre Glace seul. Un bogue ignore la deuxième chargée; ce n’est pas un classement complet des contres."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": ">ice",
+        "fr": ">glace"
+      },
+      "recommendedQuery": {
+        "en": ">ice",
+        "fr": ">glace"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "weak-ice",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "<type matches overall defensive typing with super-effective damage.",
+      "changes": {},
+      "originalQuery": {
+        "en": "<ice",
+        "fr": "<glace"
+      },
+      "recommendedQuery": {
+        "en": "<ice",
+        "fr": "<glace"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "same-type-water",
+      "action": "correct",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Keywords and localization cross-checked; combination follows documented search operators.",
+      "changes": {
+        "title": {
+          "before": {
+            "en": "Water typing + Water moves in both slots",
+            "fr": "Type Eau + deux attaques Eau"
+          },
+          "after": {
+            "en": "Water type + Fast/first Charged Water moves",
+            "fr": "Type Eau + immédiate/première chargée Eau"
+          }
+        },
+        "desc": {
+          "before": {
+            "en": "Example of checking matching type attacks for raids. Swap all three type terms together.",
+            "fr": "Exemple pour vérifier les attaques de même type en raid. Remplace les trois types ensemble."
+          },
+          "after": {
+            "en": "Water-type Pokémon with a Water Fast Attack and first Charged Attack. It does not require a Water second Charged Attack; replace all three type terms together.",
+            "fr": "Pokémon Eau avec une attaque immédiate et une première chargée Eau. N’exige pas une deuxième chargée Eau; remplace les trois termes de type ensemble."
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "water&@1water&@2water",
+        "fr": "eau&@1eau&@2eau"
+      },
+      "recommendedQuery": {
+        "en": "water&@1water&@2water",
+        "fr": "eau&@1eau&@2eau"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "mega-rotation",
+      "action": "keep",
+      "verdict": "official",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://leidwesen.github.io/SearchPhrases/"
+      ],
+      "evidence": "Intersection of prior Mega level and current energy eligibility; not a free-cost guarantee.",
+      "changes": {},
+      "originalQuery": {
+        "en": "mega1-&megaevolve",
+        "fr": "méga1-&mégaévolue"
+      },
+      "recommendedQuery": {
+        "en": "mega1-&megaevolve",
+        "fr": "méga1-&mégaévolue"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "mega-super",
+      "action": "remove",
+      "verdict": "unconfirmed",
+      "sources": [
+        "https://github.com/Leidwesen/SearchPhrases/blob/main/js/code.js",
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ],
+      "evidence": "Removed: original author code explicitly says the proposed Super Max level is not personally confirmed; current official help documents levels1–3.",
+      "changes": {},
+      "originalQuery": {
+        "en": "mega4",
+        "fr": "méga4"
+      },
+      "recommendedQuery": null,
+      "liveTested": false
+    },
+    {
+      "id": "trade-ancient",
+      "action": "correct",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Date shortlist updated to 2016–2020 to reflect 2026 old-catch Lucky trade eligibility while noting account caps apply.",
+      "changes": {
+        "query": "Updated year range from 2016–2018 to 2016–2020."
+      },
+      "originalQuery": {
+        "en": "year2016-2018&!traded&!favorite",
+        "fr": "année2016-2018&!échangé&!favoris"
+      },
+      "recommendedQuery": {
+        "en": "year2016-2020&!traded&!favorite",
+        "fr": "année2016-2020&!échangé&!favoris"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "trade-travel",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Species duplicates and distance from current location; neither proves trade eligibility nor true trade distance.",
+      "changes": {},
+      "originalQuery": {
+        "en": "distance1000-&count2-&!traded&!favorite&!#",
+        "fr": "distance1000-&total2-&!échangé&!favoris&!#"
+      },
+      "recommendedQuery": {
+        "en": "distance1000-&count2-&!traded&!favorite&!#",
+        "fr": "distance1000-&total2-&!échangé&!favoris&!#"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "candy-xl",
+      "action": "correct",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "French uses countcandyxl unchanged. totalbonbonxl is unsupported. Numeric threshold is a stock filter, not a universal cost promise.",
+      "changes": {
+        "desc": {
+          "before": {
+            "en": "Standard level 40→50 XL budget; individual costs may differ.",
+            "fr": "Budget standard de bonbons L du niveau 40 à 50; le coût individuel peut varier."
+          },
+          "after": {
+            "en": "Evolution families with at least 296 XL Candy available. Adjust the threshold to the individual’s displayed power-up cost.",
+            "fr": "Familles évolutives avec au moins 296 bonbons L disponibles. Ajuste le seuil au coût de rechargement affiché pour l’exemplaire."
+          }
+        },
+        "query": {
+          "before": {
+            "en": "countcandyxl296-",
+            "fr": "totalbonbonxl296-"
+          },
+          "after": {
+            "en": "countcandyxl296-",
+            "fr": "countcandyxl296-"
+          }
+        }
+      },
+      "originalQuery": {
+        "en": "countcandyxl296-",
+        "fr": "totalbonbonxl296-"
+      },
+      "recommendedQuery": {
+        "en": "countcandyxl296-",
+        "fr": "countcandyxl296-"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "buddy-km",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Species base candy distance; temporary reductions do not change the category.",
+      "changes": {},
+      "originalQuery": {
+        "en": "candykm1",
+        "fr": "kmbonbon1"
+      },
+      "recommendedQuery": {
+        "en": "candykm1",
+        "fr": "kmbonbon1"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "gender-evolution",
+      "action": "keep",
+      "verdict": "approximate",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+        "https://pokemongo.com/news/team-go-rocket-takeover-rocket-retreat"
+      ],
+      "evidence": "Static species IDs plus female gender, without checking current candy.",
+      "changes": {},
+      "originalQuery": {
+        "en": "415,757&female",
+        "fr": "415,757&femelle"
+      },
+      "recommendedQuery": {
+        "en": "415,757&female",
+        "fr": "415,757&femelle"
+      },
+      "liveTested": false
+    },
+    {
+      "id": "regional-forms",
+      "action": "keep",
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "Region filters include native species and regional variants; not geographic regional exclusives.",
+      "changes": {},
+      "originalQuery": {
+        "en": "alola,galar,hisui,paldea",
+        "fr": "alola,galar,hisui,paldea"
+      },
+      "recommendedQuery": {
+        "en": "alola,galar,hisui,paldea",
+        "fr": "alola,galar,hisui,paldea"
+      },
+      "liveTested": false
+    }
+  ],
+  "cleanupEngine": {
+    "verdict": "correct",
+    "blockingIssue": "Remove mega0/méga0 from cleanup. It includes only Mega-capable species; it is not the complement of previous Mega history.",
+    "doNotSubstitute": "!mega1- / !méga1- also has a documented restricted-domain bug. Do not negate Mega levels for a broad cleanup list.",
+    "maxMoveNegation": {
+      "keep": [
+        "!maxmove1-",
+        "!capacitédynamax1-"
+      ],
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://www.reddit.com/r/TheSilphRoad/comments/1qwo5cp/new_search_strings_for_max_move_levels/"
+      ],
+      "evidence": "Firsthand report explicitly contrasts Max negative-search full complement behavior with broken Mega negative-search scope."
+    },
+    "xlNegation": {
+      "keep": [
+        "!candyxl",
+        "!bonbonl"
+      ],
+      "verdict": "community",
+      "sources": [
+        "https://leidwesen.github.io/SearchPhrases/",
+        "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js"
+      ],
+      "evidence": "candyxl indicates actual power-ups beyond level40; ordinary negation applies. Temporary boosted levels are not covered."
+    },
+    "hypertraining": {
+      "keep": [
+        "!hypertraining",
+        "!entraînementultime"
+      ],
+      "evidence": "Only actively training Pokémon excluded. Finished Hyper Training must be starred/tagged manually.",
+      "sources": [
+        "https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/",
+        "https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/"
+      ]
+    },
+    "ivLogic": {
+      "verdict": "mathematically-reviewable",
+      "evidence": "Positive ranges avoid documented negated-stat bug. QA agent owns exhaustive4096-spread verification. Modes90/95 deliberately protect some lower IVs too."
+    },
+    "preflight": [
+      {
+        "en": "mega1-&!favorite",
+        "fr": "méga1-&!favoris",
+        "purpose": "Favorite/tag prior Mega investments before cleanup."
+      },
+      {
+        "en": "!@3move_name_0000&!favorite",
+        "fr": "!@3move_name_0000&!favoris",
+        "purpose": "Optional review of unlocked second Charged Attacks; other investments still need manual tags."
+      }
+    ],
+    "length": "No dependable universal search-length cap found. Keep visible character count and shorten redundant clauses; do not claim a 500-character cap.",
+    "scopeLimits": [
+      "count groups forms by national species number and does not preserve one copy.",
+      "Filters cannot infer every PvP candidate, regional exclusivity, sentimental value or investment.",
+      "evolvenew only protects direct missing entries, with restricted-form false positives.",
+      "Unknown collection size or a zero-result query is not by itself evidence of a broken command."
+    ],
+    "copyEdits": [
+      "Remove Mega from built-in automatic history-protection claims.",
+      "Remove Mega from the outdated text-swallowing shortcut warning; source says this was patched in spring2026.",
+      "Never label any command live-tested; this audit is documentation/localization/logic only."
+    ]
+  }
+}

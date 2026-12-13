@@ -1,0 +1,423 @@
+{
+  "source": "https://github.com/Leidwesen/PhraseTranslator/blob/eb5a47369c19de31684ef8acb4dcef4990adbb78/js/translations.js",
+  "sha": "ab29cbc762293b2e0f97ed5fff162df161335bc7",
+  "updated": "2026-09-19",
+  "terms": [
+    {
+      "en": "CP",
+      "fr": "PC"
+    },
+    {
+      "en": "distance",
+      "fr": "distance"
+    },
+    {
+      "en": "HP",
+      "fr": "PV"
+    },
+    {
+      "en": "year",
+      "fr": "année"
+    },
+    {
+      "en": "age",
+      "fr": "âge"
+    },
+    {
+      "en": "Buddy",
+      "fr": "Copain"
+    },
+    {
+      "en": "Buddy",
+      "fr": "Copain"
+    },
+    {
+      "en": "Mega",
+      "fr": "Méga"
+    },
+    {
+      "en": "attack",
+      "fr": "attaque"
+    },
+    {
+      "en": "defense",
+      "fr": "défense"
+    },
+    {
+      "en": "Bug",
+      "fr": "Insecte"
+    },
+    {
+      "en": "Dark",
+      "fr": "Ténèbres"
+    },
+    {
+      "en": "Dragon",
+      "fr": "Dragon"
+    },
+    {
+      "en": "Electric",
+      "fr": "Électrik"
+    },
+    {
+      "en": "Fairy",
+      "fr": "Fée"
+    },
+    {
+      "en": "Fighting",
+      "fr": "Combat"
+    },
+    {
+      "en": "Fire",
+      "fr": "Feu"
+    },
+    {
+      "en": "Flying",
+      "fr": "Vol"
+    },
+    {
+      "en": "Ghost",
+      "fr": "Spectre"
+    },
+    {
+      "en": "Grass",
+      "fr": "Plante"
+    },
+    {
+      "en": "Ground",
+      "fr": "Sol"
+    },
+    {
+      "en": "Ice",
+      "fr": "Glace"
+    },
+    {
+      "en": "Normal",
+      "fr": "Normal"
+    },
+    {
+      "en": "Poison",
+      "fr": "Poison"
+    },
+    {
+      "en": "Psychic",
+      "fr": "Psy"
+    },
+    {
+      "en": "Rock",
+      "fr": "Roche"
+    },
+    {
+      "en": "Steel",
+      "fr": "Acier"
+    },
+    {
+      "en": "Water",
+      "fr": "Eau"
+    },
+    {
+      "en": "Kanto",
+      "fr": "Kanto"
+    },
+    {
+      "en": "Johto",
+      "fr": "Johto"
+    },
+    {
+      "en": "Hoenn",
+      "fr": "Hoenn"
+    },
+    {
+      "en": "Sinnoh",
+      "fr": "Sinnoh"
+    },
+    {
+      "en": "Unova",
+      "fr": "Unys"
+    },
+    {
+      "en": "Kalos",
+      "fr": "Kalos"
+    },
+    {
+      "en": "Alola",
+      "fr": "Alola"
+    },
+    {
+      "en": "alola",
+      "fr": "Alola"
+    },
+    {
+      "en": "Galar",
+      "fr": "Galar"
+    },
+    {
+      "en": "hisui",
+      "fr": "hisui"
+    },
+    {
+      "en": "Hisui",
+      "fr": "Hisui"
+    },
+    {
+      "en": "Paldea",
+      "fr": "Paldea"
+    },
+    {
+      "en": "paldea",
+      "fr": "paldea"
+    },
+    {
+      "en": "Male",
+      "fr": "mâle"
+    },
+    {
+      "en": "Female",
+      "fr": "femelle"
+    },
+    {
+      "en": "Genderunknown",
+      "fr": "sexeinconnu"
+    },
+    {
+      "en": "XXS",
+      "fr": "XXS"
+    },
+    {
+      "en": "XS",
+      "fr": "XS"
+    },
+    {
+      "en": "XL",
+      "fr": "XL"
+    },
+    {
+      "en": "XXL",
+      "fr": "XXL"
+    },
+    {
+      "en": "costume",
+      "fr": "costume"
+    },
+    {
+      "en": "locationbackground",
+      "fr": "fonddelieu"
+    },
+    {
+      "en": "specialbackground",
+      "fr": "fondspécial"
+    },
+    {
+      "en": "background",
+      "fr": "fond"
+    },
+    {
+      "en": "eggsonly",
+      "fr": "oeufseulement"
+    },
+    {
+      "en": "legendary",
+      "fr": "légendaire"
+    },
+    {
+      "en": "mythical",
+      "fr": "fabuleux"
+    },
+    {
+      "en": "Ultra Beasts",
+      "fr": "Ultra-Chimère"
+    },
+    {
+      "en": "ultrabeast",
+      "fr": "ultra-chimère"
+    },
+    {
+      "en": "shadow",
+      "fr": "obscur"
+    },
+    {
+      "en": "purified",
+      "fr": "purifié"
+    },
+    {
+      "en": "shiny",
+      "fr": "chromatique"
+    },
+    {
+      "en": "lucky",
+      "fr": "chanceux"
+    },
+    {
+      "en": "defender",
+      "fr": "défenseur"
+    },
+    {
+      "en": "Favorite",
+      "fr": "Favoris"
+    },
+    {
+      "en": "candyxl",
+      "fr": "bonbonL"
+    },
+    {
+      "en": "dynamax",
+      "fr": "dynamax"
+    },
+    {
+      "en": "gigantamax",
+      "fr": "gigamax"
+    },
+    {
+      "en": "candykm",
+      "fr": "kmbonbon"
+    },
+    {
+      "en": "hypertraining",
+      "fr": "entraînementultime"
+    },
+    {
+      "en": "count",
+      "fr": "total"
+    },
+    {
+      "en": "countcandy",
+      "fr": "countcandy"
+    },
+    {
+      "en": "countcandyxl",
+      "fr": "countcandyxl"
+    },
+    {
+      "en": "raid",
+      "fr": "Raid"
+    },
+    {
+      "en": "remoteraid",
+      "fr": "raidàdistance"
+    },
+    {
+      "en": "megaraid",
+      "fr": "mégaraid"
+    },
+    {
+      "en": "exraid",
+      "fr": "raidex"
+    },
+    {
+      "en": "primalraid",
+      "fr": "primo-raid"
+    },
+    {
+      "en": "hatched",
+      "fr": "éclos"
+    },
+    {
+      "en": "research",
+      "fr": "étude"
+    },
+    {
+      "en": "gbl",
+      "fr": "lgc"
+    },
+    {
+      "en": "rocket",
+      "fr": "rocket"
+    },
+    {
+      "en": "snapshot",
+      "fr": "photo"
+    },
+    {
+      "en": "traded",
+      "fr": "échangé"
+    },
+    {
+      "en": "party",
+      "fr": "équipe"
+    },
+    {
+      "en": "day",
+      "fr": "jour"
+    },
+    {
+      "en": "night",
+      "fr": "nuit"
+    },
+    {
+      "en": "Evolve",
+      "fr": "Évoluer"
+    },
+    {
+      "en": "evolvenew",
+      "fr": "nouvelleévolution"
+    },
+    {
+      "en": "megaevolve",
+      "fr": "mégaévolue"
+    },
+    {
+      "en": "item",
+      "fr": "objet"
+    },
+    {
+      "en": "tradeevolve",
+      "fr": "évolutionparéchange"
+    },
+    {
+      "en": "evolvequest",
+      "fr": "évolutionparquête"
+    },
+    {
+      "en": "fusion",
+      "fr": "fusion"
+    },
+    {
+      "en": "special",
+      "fr": "spécial"
+    },
+    {
+      "en": "Weather",
+      "fr": "Météo"
+    },
+    {
+      "en": "adventureeffect",
+      "fr": "effetaventure"
+    },
+    {
+      "en": "maxmove",
+      "fr": "capacitédynamax"
+    },
+    {
+      "en": "maxguard",
+      "fr": "gardomax"
+    },
+    {
+      "en": "maxspirit",
+      "fr": "régémax"
+    },
+    {
+      "en": "interactable",
+      "fr": "interaction"
+    },
+    {
+      "en": "giftable",
+      "fr": "cadeau"
+    },
+    {
+      "en": "lucky",
+      "fr": "chanceux"
+    },
+    {
+      "en": "friendlevel",
+      "fr": "niveauamitié"
+    },
+    {
+      "en": "remotetrade",
+      "fr": "remotetrade"
+    },
+    {
+      "en": "--",
+      "fr": "--"
+    }
+  ]
+}

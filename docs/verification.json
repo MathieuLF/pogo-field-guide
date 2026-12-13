@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "date": "2026-12-12",
+  "timeZone": "America/Toronto",
+  "checks": [
+    {
+      "command": "node tests/iv.test.mjs",
+      "exitCode": 0,
+      "output": "en | 80: 3930 IV spreads eligible, max 36/45, 0 lower-IV spreads conservatively protected.\nen | 90: 3990 IV spreads eligible, max 40/45, 70 lower-IV spreads conservatively protected.\nen | 95: 4034 IV spreads eligible, max 42/45, 51 lower-IV spreads conservatively protected.\nfr | 80: 3930 IV spreads eligible, max 36/45, 0 lower-IV spreads conservatively protected.\nfr | 90: 3990 IV spreads eligible, max 40/45, 70 lower-IV spreads conservatively protected.\nfr | 95: 4034 IV spreads eligible, max 42/45, 51 lower-IV spreads conservatively protected.\nPASS: 24576 IV/mode/language checks; 121 bilingual filter entries.\nThe test models documented syntax; it is not a live Pokémon GO integration test.\n"
+    },
+    {
+      "command": "node tests/iv-independent.test.mjs",
+      "exitCode": 0,
+      "output": "{\n  \"source\": \"index.html\",\n  \"catalogSize\": 121,\n  \"ivCases\": 24576,\n  \"metrics\": [\n    {\n      \"lang\": \"en\",\n      \"mode\": \"80\",\n      \"matched\": 3930,\n      \"maxSelected\": 36,\n      \"belowThresholdPreserved\": 0,\n      \"pvpProtected\": 150,\n      \"fullQueryCharacters\": 317\n    },\n    {\n      \"lang\": \"en\",\n      \"mode\": \"90\",\n      \"matched\": 3990,\n      \"maxSelected\": 40,\n      \"belowThresholdPreserved\": 70,\n      \"pvpProtected\": 150,\n      \"fullQueryCharacters\": 344\n    },\n    {\n      \"lang\": \"en\",\n      \"mode\": \"95\",\n      \"matched\": 4034,\n      \"maxSelected\": 42,\n      \"belowThresholdPreserved\": 51,\n      \"pvpProtected\": 150,\n      \"fullQueryCharacters\": 389\n    },\n    {\n      \"lang\": \"fr\",\n      \"mode\": \"80\",\n      \"matched\": 3930,\n      \"maxSelected\": 36,\n      \"belowThresholdPreserved\": 0,\n      \"pvpProtected\": 150,\n      \"fullQueryCharacters\": 347\n    },\n    {\n      \"lang\": \"fr\",\n      \"mode\": \"90\",\n      \"matched\": 3990,\n      \"maxSelected\": 40,\n      \"belowThresholdPreserved\": 70,\n      \"pvpProtected\": 150,\n      \"fullQueryCharacters\": 375\n    },\n    {\n      \"lang\": \"fr\",\n      \"mode\": \"95\",\n      \"matched\": 4034,\n      \"maxSelected\": 42,\n      \"belowThresholdPreserved\": 51,\n      \"pvpProtected\": 150,\n      \"fullQueryCharacters\": 422\n    }\n  ],\n  \"limitations\": \"Exhaustive model of appraisal search logic. Does not execute or validate keywords against Pokémon GO.\"\n}\n"
+    },
+    {
+      "command": "python tests/static.test.py index.html",
+      "exitCode": 0,
+      "output": "{\n  \"result\": \"PASS\",\n  \"file\": \"index.html\",\n  \"bytes\": 136559,\n  \"catalog\": 121,\n  \"scriptsParsed\": 2,\n  \"externalAnalyticsScripts\": 1,\n  \"limitations\": \"Static assertions only. No rendering, game or clipboard test.\"\n}\n"
+    },
+    {
+      "command": "node tests/copy-analytics.test.mjs",
+      "exitCode": 0,
+      "output": "{\n  \"result\": \"PASS\",\n  \"simulatedCases\": 12,\n  \"staticModalKeyboardChecks\": 5,\n  \"limitations\": \"DOM, clipboard and Umami interfaces are mocked. No real clipboard, browser rendering or external analytics requests occurred.\"\n}\n"
+    }
+  ],
+  "notPerformed": [
+    "Live Pokémon GO command execution",
+    "Browser/mobile visual rendering",
+    "Real clipboard readback",
+    "Real Umami event ingestion"
+  ]
+}

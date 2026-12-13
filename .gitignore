@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+screenshots/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
