@@ -8,19 +8,20 @@ An offline-first Pokémon GO search-command reference and storage cleanup query 
 
 ## Overview
 
-Select **Game language** (`English` or `Français`) to generate copyable search strings matching your Pokémon GO app's localization. The **Interface** language is independent, so you can browse the guide in French while copying English game keywords (or vice versa).
+Pick your **Pokémon GO language** (`English` or `Français`) in the Languages panel: copied search strings use that game's keywords. The **site language** is independent, so you can read the guide in French while copying English keywords (or vice versa).
 
-Click **Copy** on any command and paste it into the corresponding in-game search bar (Pokémon storage, Friends list, or Pokédex tab).
+Tap any command to copy it, then paste it into the in-game search bar (Pokémon storage by default, or the Friends list / Pokédex tab when the card says so).
 
 ## Features
 
-- **Routine:** recommended daily checklist to protect important catches, check evolutions, and review storage.
-- **Secret commands:** lesser-known keywords, internal move-slot workarounds, and advanced combinations.
-- **All commands:** 121 audited bilingual commands with category navigation and instant global search (diacritic-insensitive across both languages).
-- **Pinned:** browser-local bookmarks stored in `localStorage` (independent from in-game Pokémon favorites).
-- **Cleanup builder:** configurable IV protection thresholds (`0–2★`, `91.1%+`, `95.6%+`), optional restrictions (duplicates, PvP bulk spreads, catch age), a positive Mega-level protection preflight (`mega1-&!favorite` / `méga1-&!favoris`), and expandable per-clause diagnostic queries.
-- **Keyboard & accessibility:** `/` focuses search, `Escape` clears it, native `<dialog>` modals with contained focus and focus restoration, and full `prefers-reduced-motion` support. Clicking the header brand reloads the page.
-- **Optional rainbow Easter egg:** click the small footer star (`✦`) or type `pride` in the search bar and press Enter. Repeat to disable. State is never stored or tracked.
+- **Essentials:** your pinned commands, a daily routine (protect → evolve → sort) and a selection of lesser-known commands.
+- **Explore:** all 121 bilingual commands grouped by category, with filters for lesser-known and pinned commands, and instant global search (accent-insensitive, both languages, matches highlighted).
+- **Cleanup:** a three-step storage cleanup builder with IV thresholds (`0–2★`, `91.1%+`, `95.6%+`), optional restrictions (duplicates, PvP bulk spreads, catch age), a Mega-level preflight (`mega1-&!favorite` / `méga1-&!favoris`) and per-condition troubleshooting searches.
+- **Guide:** what each label means, search syntax, common traps, IV bands and how to save a search in the game.
+- **Pins:** stored in this browser only (independent from in-game favorites).
+- **Mobile first:** bottom tab bar, sticky filters, bottom-sheet dialogs.
+- **Keyboard & accessibility:** `/` focuses search, `Escape` clears it, native `<dialog>` modals with contained focus, full `prefers-reduced-motion` support.
+- **Optional rainbow Easter egg:** click the small footer star (`✦`) or type `pride` in the search bar and press Enter.
 
 ## Command Audit & Limitations
 
@@ -36,7 +37,7 @@ Key audit notes:
 - `hypertraining` / `entraînementultime` only matches active Hyper Training, not completed investments.
 - Old-catch trade review uses `year2016-2020` / `année2016-2020` while noting that account caps and current rules govern guaranteed Lucky eligibility.
 
-Badges indicate evidence level: **documented** (supported keywords), **community** (community-verified findings), and **shortlist** (candidates requiring manual inspection). **Commands have not been executed against a live Pokémon GO account.** Game updates, custom tags, and client bugs can change behavior.
+Each command carries a reliability label: **Official** (keyword in the official help), **Community** (found and tested by players) or **Double-check** (returns candidates that need manual inspection). **Commands have not been executed against a live Pokémon GO account.** Game updates, custom tags, and client bugs can change behavior.
 
 ### Cleanup Builder IV Limits
 

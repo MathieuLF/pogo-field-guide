@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://stats.nethercore.dev; style-src 'self'; connect-src https://stats.nethercore.dev; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0d172c">
+  <meta name="theme-color" content="#070d1c">
   <meta name="description" content="Pokémon GO search commands in English and French. Copyable filters for Pokédex progress, IVs, storage, battles and trades.">
   <meta name="color-scheme" content="dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -21,85 +21,163 @@
   <script id="umamiScript" defer src="https://stats.nethercore.dev/script.js" data-website-id="c9ad7d86-5f91-4569-9956-03dc759113f1" data-exclude-search="true" data-exclude-hash="true"></script>
 </head>
 <body>
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
   <a class="skip" href="#content" data-i="skip">Aller aux commandes</a>
-  <header>
-    <div class="wrap top">
-      <a id="homeLink" class="brand home-link" href="" data-i-title="reload" aria-label="Recharger la page">
+
+  <header class="site-head" id="siteHead">
+    <div class="wrap head-row">
+      <a id="homeLink" class="brand" href="" data-i-title="reload" aria-label="Recharger la page">
         <span class="ball" aria-hidden="true"></span>
-        <h1>PoGO<span> / commands</span><span class="version" id="version">v1.3.0</span></h1>
+        <span class="brand-text"><span class="brand-name">PoGO</span><span class="brand-slash">/</span><span class="brand-sub">commands</span></span>
+        <span class="version" id="version">v1.4.0</span>
       </a>
-      <div class="langs">
-        <label><span data-i="ui">Interface</span><select id="ui"><option value="fr">Français</option><option value="en">English</option></select></label>
-        <label><span data-i="game">Langue du jeu</span><select id="game"><option value="en">English</option><option value="fr">Français</option></select></label>
-      </div>
+      <button id="langOpen" class="lang-btn" type="button" aria-haspopup="dialog" aria-controls="langDialog">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="lang-btn-ui" id="langUiCode">FR</span>
+        <span class="lang-btn-game"><span data-i="gameShort">Jeu</span> <b id="langGameCode">EN</b></span>
+      </button>
     </div>
+    <div id="prideStrip" class="pride-strip" hidden><p id="prideMessage" class="pride-message"></p></div>
   </header>
-  <div id="prideStrip" class="pride-strip" hidden><p id="prideMessage" class="pride-message"></p></div>
+
   <main class="wrap main" id="content">
-    <noscript><p class="warning">JavaScript est requis pour afficher les commandes. / Enable JavaScript to display the commands.</p></noscript>
-    <div class="searchbar">
-      <span class="prompt" aria-hidden="true">$_</span>
+    <noscript><p class="note warn">JavaScript est requis pour afficher les commandes. / Enable JavaScript to display the commands.</p></noscript>
+
+    <section class="hero" id="hero">
+      <p class="hero-kicker"><span class="dot" aria-hidden="true"></span><span data-i="heroKicker"></span></p>
+      <h1 class="hero-title"><span data-i="heroTitleA"></span> <span class="grad" data-i="heroTitleB"></span></h1>
+      <p class="hero-sub" data-i="heroSub"></p>
+      <ul class="hero-stats">
+        <li><b id="statCommands">121</b><span data-i="statCommands"></span></li>
+        <li><b id="statSecret">34</b><span data-i="statSecret"></span></li>
+        <li><b>EN · FR</b><span data-i="statLangs"></span></li>
+      </ul>
+    </section>
+
+    <div class="search" id="searchBox">
+      <svg class="i search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg>
       <label class="sr" for="search" data-i="searchLabel">Rechercher une commande</label>
       <input type="search" id="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="searchHelp" aria-keyshortcuts="/">
       <kbd aria-hidden="true" data-i-title="searchShortcut">/</kbd>
-      <button id="clear" type="button" aria-label="Effacer la recherche">×</button>
+      <button id="clear" class="search-clear" type="button" aria-label="Effacer la recherche" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
     </div>
     <p id="searchHelp" class="search-help" data-i="searchHelp"></p>
-    <nav class="toolbar" id="tabs" aria-label="Vues des commandes"></nav>
-    <nav class="subbar" id="cats" aria-label="Catégories de commandes"></nav>
-    <div class="statusline"><span id="status" role="status" aria-live="polite" aria-atomic="true"></span><span id="languageStatus"></span></div>
-    <section id="builder" class="builder" aria-labelledby="builderTitle" hidden>
-      <h2 id="builderTitle" data-i="buildTitle"></h2>
-      <p data-i="buildIntro"></p>
-      <div class="preflight">
-        <h3 data-i="preflightTitle"></h3>
-        <p data-i="preflightNote"></p>
-        <div class="preflight-command"><code class="cmd" id="megaPreflight"></code><button type="button" class="copy" id="megaPreflightCopy"></button></div>
+
+    <nav class="tabs" id="tabs" aria-label="Sections" data-active="0">
+      <span class="tabs-thumb" aria-hidden="true"></span>
+      <button type="button" class="tab" data-tab="start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="navStart"></span></button>
+      <button type="button" class="tab" data-tab="all"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.9 8.1l-2.1 5.7-5.7 2.1 2.1-5.7z"/></svg><span data-i="navAll"></span><small class="tab-count" id="tabCount">121</small></button>
+      <button type="button" class="tab" data-tab="builder"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-i="navBuilder"></span></button>
+      <button type="button" class="tab" data-tab="guide"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i="navGuide"></span></button>
+    </nav>
+
+    <div class="filters" id="filters" hidden>
+      <div class="chips" id="cats" role="group"></div>
+      <div class="toggles">
+        <button type="button" class="toggle secret" id="filterSecret" aria-pressed="false"><span aria-hidden="true">✦</span> <span data-i="filterSecret"></span> <small id="secretCount"></small></button>
+        <button type="button" class="toggle pinned" id="filterPinned" aria-pressed="false"><span aria-hidden="true">★</span> <span data-i="filterPinned"></span> <small id="pinnedCount"></small></button>
       </div>
-      <div class="buildergrid">
-        <div>
-          <span class="label" id="thresholdLabel" data-i="threshold"></span>
-          <div class="modes" id="modes" role="group" aria-labelledby="thresholdLabel">
-            <button type="button" class="mode" data-mode="80">0–2 ★<small data-i="m80"></small></button>
-            <button type="button" class="mode" data-mode="90">90%+<small data-i="m90"></small></button>
-            <button type="button" class="mode" data-mode="95">95%+<small data-i="m95"></small></button>
-          </div>
-          <p id="bound"></p>
-          <div class="opts">
-            <label><input type="checkbox" id="duplicates" checked><span data-i="duplicates"></span></label>
-            <label><input type="checkbox" id="pvp" checked><span data-i="pvp"></span></label>
-            <label><input type="checkbox" id="old" checked><span data-i="old"></span></label>
-            <label><input type="checkbox" id="today"><span data-i="today"></span></label>
-          </div>
+    </div>
+
+    <div class="statusline" id="statusline">
+      <span id="status" role="status" aria-live="polite" aria-atomic="true"></span>
+      <span class="status-actions">
+        <button type="button" class="link-btn" id="gameStatus"></button>
+        <button type="button" class="link-btn" id="legendOpen" aria-haspopup="dialog" aria-controls="legendDialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5M12 7.5h.01"/></svg><span data-i="legendBtn"></span></button>
+      </span>
+    </div>
+
+    <div id="stage" class="stage">
+      <div id="results"></div>
+
+      <section id="builder" class="builder" aria-labelledby="builderTitle" hidden>
+        <header class="view-head">
+          <span class="view-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+          <div><h2 id="builderTitle" data-i="buildTitle"></h2><p data-i="buildIntro"></p></div>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-head"><span class="step-n">1</span><div><h3 data-i="preflightTitle"></h3><p data-i="preflightNote"></p></div></div>
+            <button type="button" class="cmd" id="megaPreflightCopy"><code id="megaPreflight"></code><span class="cmd-copy"></span></button>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-n">2</span><div><h3 id="thresholdLabel" data-i="threshold"></h3><p data-i="thresholdHint"></p></div></div>
+            <div class="modes" id="modes" role="group" aria-labelledby="thresholdLabel" data-active="1">
+              <span class="modes-thumb" aria-hidden="true"></span>
+              <button type="button" class="mode" data-mode="80"><b>0–2 ★</b><small data-i="m80"></small><span class="meter m80" aria-hidden="true"><i></i></span></button>
+              <button type="button" class="mode" data-mode="90"><b>90%+</b><small data-i="m90"></small><span class="meter m90" aria-hidden="true"><i></i></span></button>
+              <button type="button" class="mode" data-mode="95"><b>95%+</b><small data-i="m95"></small><span class="meter m95" aria-hidden="true"><i></i></span></button>
+            </div>
+            <p id="bound" class="bound"></p>
+            <div class="switches">
+              <label class="switch"><input type="checkbox" role="switch" id="duplicates" checked><span class="track" aria-hidden="true"></span><span data-i="duplicates"></span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="pvp" checked><span class="track" aria-hidden="true"></span><span data-i="pvp"></span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="old" checked><span class="track" aria-hidden="true"></span><span data-i="old"></span></label>
+              <label class="switch"><input type="checkbox" role="switch" id="today"><span class="track" aria-hidden="true"></span><span data-i="today"></span></label>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-head"><span class="step-n">3</span><div><h3 data-i="output"></h3><p data-i="outputHint"></p></div></div>
+            <div class="result">
+              <pre id="builderQuery" tabindex="0"></pre>
+              <div class="result-foot"><span id="queryLength" class="chars"></span><button class="btn-primary" id="builderCopy" type="button"></button></div>
+            </div>
+            <div class="note warn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg><p data-i="warning"></p></div>
+            <div class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><p data-i="protect"></p></div>
+            <details id="diagnosticsDetails" class="disclosure"><summary data-i="debug"></summary><p class="detail-intro" data-i="debugHint"></p><div id="diagnostics"></div></details>
+          </li>
+        </ol>
+      </section>
+
+      <section id="guide" class="guide" aria-labelledby="guideTitle" hidden>
+        <header class="view-head">
+          <span class="view-icon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+          <div><h2 id="guideTitle" data-i="guideTitle"></h2><p data-i="guideSub"></p></div>
+        </header>
+        <div class="guide-grid">
+          <article class="panel span2"><h3 data-i="legendTitle"></h3><div class="legend" id="guideLegend"></div></article>
+          <article class="panel"><h3 data-i="syntaxTitle"></h3>
+            <div class="ops"><div><b>&amp;</b><span data-i="and"></span></div><div><b>,</b><span data-i="or"></span></div><div><b>!</b><span data-i="not"></span></div><div><b>-</b><span data-i="range"></span></div><div><b>+</b><span data-i="family"></span></div><div><b>#</b><span data-i="tag"></span></div><div><b>@1/2/3</b><span data-i="slot"></span></div><div><b>&lt; &gt;</b><span data-i="typeMatch"></span></div></div>
+          </article>
+          <article class="panel"><h3 data-i="trapsTitle"></h3><ul class="bullets"><li data-i="syntax"></li><li data-i="shortcuts"></li><li data-i="dexQuirks"></li></ul></article>
+          <article class="panel"><h3 data-i="ivTitle"></h3>
+            <div class="ivbands"><div><b>0</b><span>0/15</span></div><div><b>1</b><span>1–5</span></div><div><b>2</b><span>6–10</span></div><div><b>3</b><span>11–14</span></div><div><b>4</b><span>15/15</span></div></div>
+            <div class="stars"><div><b>0★</b><span>0–22</span></div><div><b>1★</b><span>23–29</span></div><div><b>2★</b><span>30–36</span></div><div><b>3★</b><span>37–44</span></div><div><b>4★</b><span>45/45</span></div></div>
+            <p class="muted" data-i="ivNote"></p>
+          </article>
+          <article class="panel"><h3 data-i="saveTitle"></h3><ol class="howto" id="saveSteps"></ol><p class="muted" data-i="saveNote"></p><h3 class="sub" data-i="pinTitle"></h3><p class="muted" data-i="pinHint"></p></article>
         </div>
-        <div>
-          <span class="label" data-i="output"></span>
-          <div class="result"><pre id="builderQuery" tabindex="0"></pre><div class="resultfoot"><span id="queryLength"></span><button class="copy" id="builderCopy" type="button"></button></div></div>
-          <div class="warning" data-i="warning"></div>
-          <p class="protection-note" data-i="protect"></p>
-        </div>
-      </div>
-      <details id="diagnosticsDetails"><summary data-i="debug"></summary><p class="detail-intro" data-i="debugHint"></p><div id="diagnostics"></div></details>
-    </section>
-    <div id="results"></div>
-    <section class="reference" id="reference" aria-label="Aide de recherche">
-      <details><summary data-i="syntaxTitle"></summary>
-        <div class="syntaxgrid"><div><b>&amp;</b><span data-i="and"></span></div><div><b>,</b><span data-i="or"></span></div><div><b>!</b><span data-i="not"></span></div><div><b>-</b><span data-i="range"></span></div><div><b>+</b><span data-i="family"></span></div><div><b>#</b><span data-i="tag"></span></div><div><b>@1/2/3</b><span data-i="slot"></span></div><div><b>&lt; / &gt;</b><span data-i="typeMatch"></span></div></div>
-        <p data-i="syntax"></p><p data-i="shortcuts"></p><p data-i="dexQuirks"></p>
-      </details>
-      <details><summary data-i="ivTitle"></summary><div class="syntaxgrid"><div><b>0</b>0/15</div><div><b>1</b>1–5/15</div><div><b>2</b>6–10/15</div><div><b>3</b>11–14/15</div><div><b>4</b>15/15</div></div><p>0★ = 0–22/45 · 1★ = 23–29/45 · 2★ = 30–36/45 · 3★ = 37–44/45 · 4★ = 45/45</p><p data-i="ivNote"></p></details>
-      <details><summary data-i="saveTitle"></summary><p data-i="saveHint"></p><p data-i="pinHint"></p></details>
-    </section>
+      </section>
+    </div>
   </main>
+
   <footer class="wrap foot">
-    <div class="footer-inner">
-      <div><a class="studio-link" id="studioLink" href="https://nethercore.dev/" target="_blank" rel="noopener noreferrer"><span class="studio-symbol" aria-hidden="true">N/</span> Nethercore Studio <span aria-hidden="true">↗</span><span class="sr" data-i="newTab"></span></a><span class="footer-note" data-i="disclaimer"></span></div>
-      <div><button id="creditsOpen" class="credits-open" type="button" aria-haspopup="dialog" aria-controls="creditsDialog" data-i="credits">Crédits</button><button id="prideTrigger" class="pride-trigger" type="button" aria-pressed="false" aria-label="Une petite touche de couleur?" title="Une petite touche de couleur?">✦</button></div>
+    <div class="foot-inner">
+      <a class="studio-link" id="studioLink" href="https://nethercore.dev/" target="_blank" rel="noopener noreferrer"><span class="studio-symbol" aria-hidden="true">N/</span> Nethercore Studio <span aria-hidden="true">↗</span><span class="sr" data-i="newTab"></span></a>
+      <span class="foot-note" data-i="disclaimer"></span>
+      <span class="foot-actions"><button id="creditsOpen" class="link-btn" type="button" aria-haspopup="dialog" aria-controls="creditsDialog" data-i="credits">Crédits</button><button id="prideTrigger" class="pride-trigger" type="button" aria-pressed="false" aria-label="Une petite touche de couleur?" title="Une petite touche de couleur?">✦</button></span>
     </div>
   </footer>
-  <dialog id="creditsDialog" class="credits-dialog" aria-labelledby="creditsTitle">
-    <div class="modal-head"><div><p class="modal-kicker" data-i="creditsKicker"></p><h2 id="creditsTitle" data-i="creditsTitle"></h2></div><button id="creditsClose" class="modal-close" type="button" aria-label="Fermer" autofocus>×</button></div>
-    <div class="modal-body">
+
+  <button id="toTop" class="to-top" type="button" aria-label="Revenir en haut" tabindex="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+  <dialog id="langDialog" class="sheet" aria-labelledby="langTitle">
+    <div class="sheet-head"><h2 id="langTitle" data-i="langTitle"></h2><button id="langClose" class="sheet-close" type="button" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="field"><span class="field-label" id="uiLabel" data-i="ui"></span><div class="seg" id="uiSeg" role="group" aria-labelledby="uiLabel"><span class="seg-thumb" aria-hidden="true"></span><button type="button" data-value="fr">Français</button><button type="button" data-value="en">English</button></div><p class="hint" data-i="uiHint"></p></div>
+      <div class="field"><span class="field-label" id="gameLabel" data-i="game"></span><div class="seg" id="gameSeg" role="group" aria-labelledby="gameLabel"><span class="seg-thumb" aria-hidden="true"></span><button type="button" data-value="fr">Français</button><button type="button" data-value="en">English</button></div><p class="hint" data-i="gameHint"></p></div>
+      <div class="lang-preview"><span data-i="preview"></span><code id="langPreview"></code></div>
+    </div>
+  </dialog>
+
+  <dialog id="legendDialog" class="sheet" aria-labelledby="legendTitle">
+    <div class="sheet-head"><h2 id="legendTitle" data-i="legendTitle"></h2><button id="legendClose" class="sheet-close" type="button" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="sheet-body"><div class="legend" id="dialogLegend"></div></div>
+  </dialog>
+
+  <dialog id="creditsDialog" class="sheet wide" aria-labelledby="creditsTitle">
+    <div class="sheet-head"><div><p class="kicker" data-i="creditsKicker"></p><h2 id="creditsTitle" data-i="creditsTitle"></h2></div><button id="creditsClose" class="sheet-close" type="button" aria-label="Fermer" autofocus><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="sheet-body">
       <p data-i="sourceIntro"></p>
       <ul class="source-list">
         <li><strong data-i="officialTitle"></strong><div><a href="https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/" target="_blank" rel="noopener noreferrer">English ↗</a> · <a href="https://scopelyexplore.helpshift.com/hc/fr/5-pokemon-go/faq/1126-searching-filtering-your-pokemon-inventory/" target="_blank" rel="noopener noreferrer">Français ↗</a></div><small data-i="officialDesc"></small></li>
@@ -108,13 +186,15 @@
         <li><a href="https://db.pokemongohub.net/tools/search-strings" target="_blank" rel="noopener noreferrer"><span data-i="hubTitle"></span> ↗</a><small data-i="hubDesc"></small></li>
       </ul>
       <div class="credits-grid"><section><h3 data-i="privacyTitle"></h3><p data-i="privacyDesc"></p></section><section><h3 data-i="legalTitle"></h3><p data-i="legalDesc"></p></section></div>
-      <p class="checked-date" data-i="checkedDate"></p><p class="checked-date" data-i="qualityNote"></p>
+      <p class="muted small" data-i="checkedDate"></p>
     </div>
   </dialog>
-  <dialog id="manualCopyDialog" class="credits-dialog manual-copy-dialog" aria-labelledby="manualCopyTitle">
-    <div class="modal-head"><h2 id="manualCopyTitle" data-i="manualTitle"></h2><button id="manualCopyClose" type="button" class="modal-close" aria-label="Fermer">×</button></div>
-    <div class="modal-body"><p data-i="manualHint"></p><textarea id="manualCopyText" rows="7" readonly aria-label="Commande à copier"></textarea></div>
+
+  <dialog id="manualCopyDialog" class="sheet" aria-labelledby="manualCopyTitle">
+    <div class="sheet-head"><h2 id="manualCopyTitle" data-i="manualTitle"></h2><button id="manualCopyClose" type="button" class="sheet-close" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="sheet-body"><p data-i="manualHint"></p><textarea id="manualCopyText" rows="6" readonly aria-label="Commande à copier"></textarea></div>
   </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="js/commands.js"></script>
   <script src="js/labels.js"></script>

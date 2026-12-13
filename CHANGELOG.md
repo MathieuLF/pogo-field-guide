@@ -4,6 +4,28 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-12-12
+
+Interface redesign. The command catalog and the cleanup query are unchanged (121 entries, identical queries).
+
+### Changed
+
+- Navigation: four sections, Essentials, Explore, Cleanup and Guide, replace the five tabs and the separate category bar. On phones they move to a bottom tab bar.
+- "Secret commands" and "Pinned" are now filters in Explore. Essentials shows your pins first, then the daily routine, then six lesser-known commands with a link to all 34.
+- Labels renamed so they explain themselves: *documented* → **Official**, *community* → **Community**, *shortlist* / *review first* → **Double-check**. Friends list and Pokédex tab labels now say where to paste the command. Every label opens an explanation, and the Guide lists them all.
+- The whole command box is the copy button. Commands are colour-coded (`&`, `,`, `!`, numbers) and wrap between keywords instead of mid-word.
+- Language selects replaced by a Languages panel with two segmented controls and a live example. The header shows both languages at a glance.
+- Daily routine is a numbered timeline with Protect / Evolve / Sort / Friends steps.
+- Cleanup builder laid out in three steps (protect Megas, tune, copy) with a threshold selector, switches instead of checkboxes and a coloured query.
+- Syntax, IV bands and in-game save tips moved to the Guide section.
+- New visual style: animated background, glass header, card spotlight on hover, copy burst, custom scrollbars. Animations are off with `prefers-reduced-motion`.
+
+### Added
+
+- Explore category chips show live counts. On phones the filter bar stays at the top while you scroll.
+- Search highlights matching words in titles and descriptions.
+- Back-to-top button. Dialogs open as bottom sheets on phones.
+
 ## [1.3.0] — 2026-12-12
 
 The command catalog is unchanged (121 entries, identical queries).
@@ -58,6 +80,7 @@ First release tracked in this repository. Earlier versions, up to 1.1.0, were no
 - Custom events `command_copy`, `cleanup_copy`, `diagnostic_copy`, `language_change`, `command_pin`, `credits_open`, `studio_click` and `view_change`, limited to an allowlist of fields; copies are counted only when they succeed.
 - Search text, raw queries, custom tag names and Pride state are never sent. Events are disabled on `file:`, `localhost`, `127.0.0.1` and when `umami.disabled` is set; the page works the same with the tracker blocked.
 
-[Unreleased]: https://github.com/MathieuLF/pogo-field-guide/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/MathieuLF/pogo-field-guide/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/MathieuLF/pogo-field-guide/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/MathieuLF/pogo-field-guide/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/MathieuLF/pogo-field-guide/releases/tag/v1.2.0
