@@ -1,8 +1,17 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "date": "2026-12-12",
-  "timeZone": "America/Toronto",
   "checks": [
+    {
+      "command": "python build.py",
+      "exitCode": 0,
+      "output": "Built index.html v1.3.0: 137382 bytes / 121 commands\n"
+    },
+    {
+      "command": "node tests/catalog.test.mjs",
+      "exitCode": 0,
+      "output": "{\n  \"result\": \"PASS\",\n  \"checks\": 6,\n  \"labels\": 107,\n  \"commands\": 121,\n  \"version\": \"1.3.0\"\n}\n"
+    },
     {
       "command": "node tests/iv.test.mjs",
       "exitCode": 0,
@@ -16,18 +25,21 @@
     {
       "command": "python tests/static.test.py index.html",
       "exitCode": 0,
-      "output": "{\n  \"result\": \"PASS\",\n  \"file\": \"index.html\",\n  \"bytes\": 136559,\n  \"catalog\": 121,\n  \"scriptsParsed\": 2,\n  \"externalAnalyticsScripts\": 1,\n  \"limitations\": \"Static assertions only. No rendering, game or clipboard test.\"\n}\n"
+      "output": "{\n  \"result\": \"PASS\",\n  \"file\": \"index.html\",\n  \"bytes\": 137382,\n  \"catalog\": 121,\n  \"scriptsParsed\": 2,\n  \"externalAnalyticsScripts\": 1,\n  \"csp\": \"hash-based, 2 scripts + 1 style\",\n  \"limitations\": \"Static assertions only. No rendering, game or clipboard test.\"\n}\n"
     },
     {
       "command": "node tests/copy-analytics.test.mjs",
       "exitCode": 0,
       "output": "{\n  \"result\": \"PASS\",\n  \"simulatedCases\": 12,\n  \"staticModalKeyboardChecks\": 5,\n  \"limitations\": \"DOM, clipboard and Umami interfaces are mocked. No real clipboard, browser rendering or external analytics requests occurred.\"\n}\n"
+    },
+    {
+      "command": "python tests/browser.test.py index.html",
+      "exitCode": 0,
+      "output": "{\n  \"cspViolations\": [],\n  \"viewports\": [\n    320,\n    360,\n    390,\n    430,\n    768,\n    1440\n  ],\n  \"externalRequestsBlocked\": [\n    \"https://stats.nethercore.dev/script.js\",\n    \"https://stats.nethercore.dev/script.js\"\n  ],\n  \"clipboard\": \"real Clipboard API readback passed for four UI/game combinations\",\n  \"modal\": \"focus contained, slash ignored, Escape closed, focus returned\",\n  \"pageErrors\": [],\n  \"result\": \"PASS\"\n}\n"
     }
   ],
   "notPerformed": [
     "Live Pokémon GO command execution",
-    "Browser/mobile visual rendering",
-    "Real clipboard readback",
     "Real Umami event ingestion"
   ]
 }

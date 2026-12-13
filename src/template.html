@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="@@CSP@@">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#0d172c">
   <meta name="description" content="Pokémon GO search commands in English and French. Copyable filters for Pokédex progress, IVs, storage, battles and trades.">
@@ -11,6 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pogo.nethercore.dev/">
   <meta property="og:title" content="PoGO / commands — Pokémon GO search reference">
+  <meta property="og:site_name" content="PoGO / commands">
+  <meta name="twitter:card" content="summary">
   <meta property="og:description" content="Pokémon GO search commands in English and French. Copyable filters for Pokédex progress, IVs, storage, battles, trades and storage cleanup.">
   <title>PoGO / commands — référence de recherche</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ff748d' stroke='%230d172c' stroke-width='4'/%3E%3Cpath d='M4 32h56A28 28 0 0 1 4 32' fill='%23f0f6ff'/%3E%3Cpath d='M4 32h56' stroke='%230d172c' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffdc64' stroke='%230d172c' stroke-width='4'/%3E%3C/svg%3E">
@@ -23,7 +26,7 @@
     <div class="wrap top">
       <a id="homeLink" class="brand home-link" href="" data-i-title="reload" aria-label="Recharger la page">
         <span class="ball" aria-hidden="true"></span>
-        <h1>PoGO<span> / commands</span><span class="version">v1.2.0</span></h1>
+        <h1>PoGO<span> / commands</span><span class="version">v@@VERSION@@</span></h1>
       </a>
       <div class="langs">
         <label><span data-i="ui">Interface</span><select id="ui"><option value="fr">Français</option><option value="en">English</option></select></label>
@@ -37,8 +40,8 @@
     <div class="searchbar">
       <span class="prompt" aria-hidden="true">$_</span>
       <label class="sr" for="search" data-i="searchLabel">Rechercher une commande</label>
-      <input type="search" id="search" autocomplete="off" spellcheck="false" aria-describedby="searchHelp">
-      <kbd aria-hidden="true">/</kbd>
+      <input type="search" id="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="searchHelp" aria-keyshortcuts="/">
+      <kbd aria-hidden="true" data-i-title="searchShortcut">/</kbd>
       <button id="clear" type="button" aria-label="Effacer la recherche">×</button>
     </div>
     <p id="searchHelp" class="search-help" data-i="searchHelp"></p>

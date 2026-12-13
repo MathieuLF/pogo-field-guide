@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.3.0 — 2026-12-12
+
+### Security
+
+- Strict hash-based Content-Security-Policy generated at build time (`default-src 'none'`, no `unsafe-inline`; only the analytics origin is allowed for scripts and requests).
+
+### Accessibility / interface
+
+- Keyboard focus now cycles inside open dialogs (recent Chromium let Tab escape a native modal to the browser UI).
+- Search field exposes `aria-keyshortcuts="/"`, a translated tooltip on the `/` hint and `enterkeyhint="search"`.
+- Copy buttons in the cleanup builder reset cleanly when options change during the "Copied" feedback.
+- Smallest mobile text raised (badges 9px, status line and mode hints 10px).
+- Added `og:site_name` and `twitter:card` metadata.
+
+### Maintenance
+
+- Release version single-sourced from this changelog and injected by `build.py` (`@@VERSION@@`).
+- Removed dead interface labels; consolidated duplicated Pride-strip CSS.
+- `view_change` is only tracked when the view actually changes; pending search renders are cancelled on view change.
+- New `tests/catalog.test.mjs`: label parity/coverage, routine order vs. `daily` flags, categories, statuses and version consistency.
+- Static test verifies the CSP hashes against the built inline blocks.
+- Browser test: fixed racy search assertions and added CSP-violation detection.
+- New `tests/run_all.py`: rebuilds, runs every suite (Playwright when installed) and records `docs/verification.json`.
+- `.gitattributes` enforces LF line endings to match the build output.
+
 ## 1.2.0 — 2026-12-12
 
 ### Commands

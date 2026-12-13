@@ -200,14 +200,15 @@ summary::marker { color: var(--cyan); }
 .source-list a { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; }
 .source-list small { display: block; color: var(--subtle); }
 /* Pride is an optional accent mode, never a change in command semantics. */
-.pride-strip { height: 4px; border-radius: 4px; background: linear-gradient(90deg,#f48b9c,#ffa96b,#ffe17b,#8ee3ad,#81baff,#c2a0ed,#f6b7d1); }
+.pride-strip { position: relative; border-bottom: 1px solid var(--line); background: #1b2942; padding: 11px 16px; text-align: center; }
+.pride-strip::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg,#f48b9c,#ffa96b,#ffe17b,#8ee3ad,#81baff,#c2a0ed,#f6b7d1); }
 body:not(.pride-mode) .pride-strip { display: none; }
 body.pride-mode > header::before { height: 4px; background: linear-gradient(90deg,#f48b9c,#ffa96b,#ffe17b,#8ee3ad,#81baff,#c2a0ed,#f6b7d1); }
 body.pride-mode .ball { background: conic-gradient(#e885a1,#f8bd80,#fff086,#91e3b2,#89c7ff,#baa3f2,#e885a1); animation: pride-ball 550ms cubic-bezier(.2,.8,.3,1); }
 body.pride-mode .pride-trigger { color: #ffe0f0; border-color: #8b607e; background: #402944; }
 body.pride-mode .brand h1 { color: #ffd889; }
 body.pride-mode .copy.ok::after, body.pride-mode .copy.is-copied::after { color: #ffc0e0; text-shadow: -3px 0 #a6d8ff, 3px 0 #ffe184; }
-.pride-message { color: #e5c6ec; font-size: 12px; line-height: 1.6; }
+.pride-message { color: #f4e5fa; font-size: 12px; line-height: 1.6; }
 .copy-particle { position: fixed; z-index: 150; pointer-events: none; width: 5px; height: 5px; background: var(--cyan); border-radius: 2px; }
 @keyframes copy-pop { 0%{transform:scale(.97)} 45%{transform:scale(1.07) rotate(-1deg)} 75%{transform:scale(.99)} 100%{transform:scale(1)} }
 @keyframes copy-spark { 0%{opacity:0;transform:translate(0,5px) scale(.2) rotate(-30deg)} 45%{opacity:1;transform:translate(0,-3px) scale(1.1) rotate(5deg)} 100%{opacity:0;transform:translate(5px,-12px) scale(.7) rotate(25deg)} }
@@ -279,7 +280,7 @@ body.pride-mode .copy.ok::after, body.pride-mode .copy.is-copied::after { color:
   .tab { min-height: 44px; padding: 8px 11px; font-size: 11px; }
   .subbar { margin-bottom: 2px; padding-block: 6px 9px; gap: 1px; }
   .subbar button { min-height: 42px; padding-inline: 9px; font-size: 10px; }
-  .statusline { align-items: flex-start; gap: 8px; padding-block: 2px 12px; font-size: 9px; }
+  .statusline { align-items: flex-start; gap: 8px; padding-block: 2px 12px; font-size: 10px; }
   .statusline span:last-child { max-width: 52%; }
   .group { margin-bottom: 22px; }
   .grouphead { gap: 4px; padding-bottom: 9px; }
@@ -287,7 +288,7 @@ body.pride-mode .copy.ok::after, body.pride-mode .copy.is-copied::after { color:
   .grouphead small { font-size: 10px; padding-left: 0; }
   .row { gap: 10px 7px; padding: 12px 10px; }
   .rowtitle { gap: 4px 6px; }
-  .badge { font-size: 8px; }
+  .badge { font-size: 9px; }
   .desc { font-size: 11.5px; line-height: 1.55; }
   .cmd { font-size: 11px; line-height: 1.7; padding: 9px 9px 9px 20px; border-radius: 6px; }
   .cmd::before { left: 6px; top: 9px; }
@@ -299,7 +300,7 @@ body.pride-mode .copy.ok::after, body.pride-mode .copy.is-copied::after { color:
   .builder p { font-size: 11.5px; }
   .buildergrid { margin-block: 16px; }
   .mode { flex-basis: 70px; min-height: 66px; font-size: 14px; }
-  .mode small { font-size: 9px; }
+  .mode small { font-size: 10px; }
   .opts label { padding: 10px 7px; font-size: 11.5px; }
   .result pre { padding: 12px; max-height: 370px; font-size: 11.5px; }
   .warning { padding: 10px; font-size: 11px; }
@@ -378,7 +379,6 @@ body.pride-mode .copy.ok::after, body.pride-mode .copy.is-copied::after { color:
 .manual-copy-dialog { max-width:650px; }
 #manualCopyText { display:block; width:100%; box-sizing:border-box; margin-top:12px; padding:12px; resize:vertical; background:#0a1426; color:var(--cyan); border:1px solid var(--line); border-radius:8px; font:13px/1.65 var(--mono); }
 body.modal-open { overflow:hidden; }
-.pride-strip { padding:8px 16px; text-align:center; }
 @media (max-width:520px) {
   .brand h1 .version { display:block; margin:5px 0 0; }
   .preflight-command { align-items:stretch; }
@@ -386,9 +386,6 @@ body.modal-open { overflow:hidden; }
   .search-help { font-size:11px; }
 }
 @media (prefers-reduced-motion:reduce) { .home-link:hover .ball { transform:none; } }
-.pride-strip { position:relative; height:auto; border-radius:0; border-bottom:1px solid var(--line); background:#1b2942; padding:11px 16px; }
-.pride-strip::before { content:''; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,#f48b9c,#ffa96b,#ffe17b,#8ee3ad,#81baff,#c2a0ed,#f6b7d1); }
-.pride-message { color:#f4e5fa; }
 .modal-kicker { color:var(--subtle); font:10px/1.5 var(--mono); margin-bottom:5px; }
 @media (max-width:800px) {
   .pin, .searchbar button { min-width:44px; min-height:44px; }

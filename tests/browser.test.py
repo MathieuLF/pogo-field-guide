@@ -16,7 +16,7 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 origin=f'http://127.0.0.1:{server.server_port}'
 url=origin+'/'+args.html.name
-metrics={'viewports':[],'externalRequestsBlocked':[],'clipboard':'not run','modal':'not run'}
+metrics={'cspViolations':None,'viewports':[],'externalRequestsBlocked':[],'clipboard':'not run','modal':'not run'}
 try:
     with sync_playwright() as p:
         kw={'headless':True}
@@ -28,6 +28,7 @@ try:
             if urlparse(route.request.url).netloc==urlparse(origin).netloc:route.continue_()
             else:metrics['externalRequestsBlocked'].append(route.request.url);route.abort()
         context.route('**/*',routing)
+        context.add_init_script("window.__cspViolations=[];document.addEventListener('securitypolicyviolation',e=>window.__cspViolations.push(e.violatedDirective+' '+e.blockedURI))")
         page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url);page.wait_for_selector('.row');expect(page.locator('#ui')).to_have_value('fr');expect(page.locator('#game')).to_have_value('en')
         for ui in ['fr','en']:
@@ -46,8 +47,8 @@ try:
         row=page.locator('.row').first;row_id=row.get_attribute('id');row.locator('.pin').click()
         page.reload();page.locator('[data-tab="pinned"]').click();assert page.locator('.row').count()>=1
         assert page.locator('[id="'+row_id+'"]').count()==1
-        page.locator('[data-tab="all"]').click();page.locator('#search').fill('0attack&0defense&0hp');assert page.locator('.row').count()>0
-        page.locator('#search').fill('NO_SUCH_COMMAND_72912');assert page.locator('.row').count()==0
+        page.locator('[data-tab="all"]').click();page.locator('#search').fill('0attack&0defense&0hp');expect(page.locator('#results .group h2')).to_have_count(1);assert page.locator('.row').count()>0
+        page.locator('#search').fill('NO_SUCH_COMMAND_72912');expect(page.locator('.row')).to_have_count(0);expect(page.locator('.empty')).to_be_visible()
         page.locator('#search').fill('')
         page.locator('[data-tab="builder"]').click();page.locator('[data-mode="95"]').click();page.select_option('#game','fr')
         full=page.locator('#builderQuery').inner_text();page.locator('#builderCopy').click();assert page.evaluate('navigator.clipboard.readText()')==full
@@ -74,6 +75,9 @@ try:
                 args.screenshots.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(args.screenshots/f'pogo-{width}.png'))
             metrics['viewports'].append(width)
         assert not errors,errors
+        # External requests are aborted by routing (not CSP), so any violation here is a real policy bug.
+        violations=page.evaluate('window.__cspViolations');assert not violations,violations
+        metrics['cspViolations']=violations
         metrics['pageErrors']=errors;metrics['result']='PASS'
         browser.close()
 finally:server.shutdown();server.server_close()

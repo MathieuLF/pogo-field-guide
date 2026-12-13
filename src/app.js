@@ -47,6 +47,7 @@ function sparkle(button){
     }else p.remove();
   }
 }
+function resetCopy(button){clearTimeout(copyTimers.get(button));button.classList.remove('ok','is-copied');if(!pendingCopies.has(button))copyLabel(button);}
 function currentOptions(){return Object.fromEntries(optionIds.map(id=>[id,$(id).checked]));}
 function track(name,data={}){Analytics.track(name,{ui_language:ui,game_language:game,...data});}
 function showDialog(dialog,trigger){
@@ -60,6 +61,15 @@ function setupDialog(dialog,close){
   const outside=e=>{const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
   dialog.addEventListener('pointerdown',e=>{backdropDown=e.target===dialog&&outside(e);});
   dialog.addEventListener('pointercancel',()=>{backdropDown=false;});
+  // Native modal dialogs let Tab escape to browser chrome in recent Chromium; keep focus cycling inside.
+  dialog.addEventListener('keydown',e=>{
+    if(e.key!=='Tab')return;
+    const items=[...dialog.querySelectorAll('a[href],button:not([disabled]),textarea,input:not([disabled]),select,[tabindex]:not([tabindex="-1"])')].filter(n=>n.getClientRects().length);
+    if(!items.length)return;
+    const first=items[0],last=items[items.length-1];
+    if(e.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
   dialog.addEventListener('click',e=>{if(backdropDown&&e.target===dialog&&outside(e))dialog.close();backdropDown=false;});
   dialog.addEventListener('close',()=>{
     backdropDown=false;
@@ -155,8 +165,8 @@ function renderBuilder(){
   $('builderQuery').textContent=query;$('builderQuery').setAttribute('lang',game);$('queryLength').textContent=query.length+' '+tr('chars');$('bound').textContent=tr('bound'+mode);
   $('old').disabled=options.today;
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-  copyLabel($('builderCopy'));$('builderCopy').setAttribute('aria-label',tr('copy')+': '+tr('output'));
-  $('megaPreflight').textContent=TERMS[game].mega+'1-&!'+TERMS[game].favorite;$('megaPreflight').dir='ltr';$('megaPreflight').setAttribute('lang',game);copyLabel($('megaPreflightCopy'));$('megaPreflightCopy').setAttribute('aria-label',tr('copy')+': '+tr('preflightLabel'));
+  resetCopy($('builderCopy'));$('builderCopy').setAttribute('aria-label',tr('copy')+': '+tr('output'));
+  $('megaPreflight').textContent=TERMS[game].mega+'1-&!'+TERMS[game].favorite;$('megaPreflight').dir='ltr';$('megaPreflight').setAttribute('lang',game);resetCopy($('megaPreflightCopy'));$('megaPreflightCopy').setAttribute('aria-label',tr('copy')+': '+tr('preflightLabel'));
   if($('diagnosticsDetails').open)renderDiagnostics();else $('diagnostics').replaceChildren();
 }
 function renderDiagnostics(){
@@ -171,7 +181,7 @@ function render(){
   $('prideTrigger').setAttribute('aria-label',pride?tr('prideToggle'):tr('prideHint'));$('prideTrigger').title=pride?tr('prideToggle'):tr('prideHint');$('prideMessage').textContent=tr('prideOn');
   renderTabs();renderCats();renderResults();
 }
-function chooseView(next){view=next;category='all';$('search').value='';renderTabs();renderCats();renderResults();track('view_change',{view:next});}
+function chooseView(next){const changed=next!==view;cancelAnimationFrame(searchFrame);view=next;category='all';$('search').value='';renderTabs();renderCats();renderResults();if(changed)track('view_change',{view:next});}
 function togglePride(){
   pride=!pride;document.body.classList.toggle('pride-mode',pride);$('prideStrip').hidden=!pride;$('prideTrigger').setAttribute('aria-pressed',String(pride));
   $('prideTrigger').setAttribute('aria-label',pride?tr('prideToggle'):tr('prideHint'));$('prideTrigger').title=pride?tr('prideToggle'):tr('prideHint');$('prideMessage').textContent=tr('prideOn');toast(tr(pride?'prideOn':'prideOff'));if(pride)sparkle($('prideTrigger'));

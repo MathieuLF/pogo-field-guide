@@ -1,5 +1,5 @@
 """Static release checks for the self-contained PoGO HTML. No browser/game execution."""
-import argparse, collections, json, pathlib, re, subprocess, tempfile
+import argparse, base64, collections, hashlib, json, pathlib, re, subprocess, tempfile
 from html.parser import HTMLParser
 from urllib.parse import urlparse
 
@@ -52,6 +52,21 @@ for f in filters:
         query=f['query'][language]
         assert not re.search(r'[\r\n\u00a0]',query),f'{f["id"]}: query contains invisible separator'
         assert '&amp;' not in query and 'undefined' not in query,f'{f["id"]}: malformed query'
+# Content-Security-Policy: strict, hash-based, and matching the exact inline blocks.
+assert not re.search(r'@@[A-Z]+@@',source),'unreplaced build marker'
+policy=next((a['content'] for t,a in scan.elements if t=='meta' and a.get('http-equiv','').lower()=='content-security-policy'),None)
+assert policy,'CSP meta required'
+assert source.index('Content-Security-Policy')<source.index('<script'),'CSP must precede scripts'
+directives={d.split()[0]:d.split()[1:] for d in (x.strip() for x in policy.split(';')) if d}
+assert directives.get('default-src')==["'none'"],'default-src must be none'
+assert all("'unsafe-" not in v for vals in directives.values() for v in vals),'no unsafe-* sources allowed'
+digest=lambda text:"'sha256-"+base64.b64encode(hashlib.sha256(text.encode('utf-8')).digest()).decode()+"'"
+inline=[s['text'] for s in scan.scripts if not s['attrs'].get('src') and s['attrs'].get('type')!='application/json']
+assert sorted(digest(t) for t in inline)==sorted(v for v in directives['script-src'] if v.startswith("'sha256-")),'script hashes stale: rebuild'
+styles=re.findall(r'<style>(.*?)</style>',source,re.S)
+assert [digest(t) for t in styles]==directives['style-src'],'style hash stale: rebuild'
+for s in external_scripts:
+    src=urlparse(s['attrs']['src']);assert f'{src.scheme}://{src.netloc}' in directives['script-src'],'external script not allowed by CSP'
 with tempfile.TemporaryDirectory(prefix='pogo-js-parse-') as tmp:
     checked=0
     for i,s in enumerate(scan.scripts):
@@ -61,4 +76,4 @@ with tempfile.TemporaryDirectory(prefix='pogo-js-parse-') as tmp:
         r=subprocess.run(['node','--check',str(target)],text=True,capture_output=True)
         assert r.returncode==0,r.stderr
         checked+=1
-print(json.dumps({'result':'PASS','file':args.html.name,'bytes':len(source.encode('utf-8')),'catalog':len(filters),'scriptsParsed':checked,'externalAnalyticsScripts':len(external_scripts),'limitations':'Static assertions only. No rendering, game or clipboard test.'},indent=2))
+print(json.dumps({'result':'PASS','file':args.html.name,'bytes':len(source.encode('utf-8')),'catalog':len(filters),'scriptsParsed':checked,'externalAnalyticsScripts':len(external_scripts),'csp':'hash-based, '+str(len(inline))+' scripts + '+str(len(styles))+' style','limitations':'Static assertions only. No rendering, game or clipboard test.'},indent=2))
