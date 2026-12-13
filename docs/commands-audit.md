@@ -4,7 +4,7 @@
 
 ## Corrections applied in 1.2.0
 
-1. The corrected catalog is included in `src/commands.json`, with revised descriptions, queries and per-command evidence/status/URLs.
+1. The corrected catalog is in `js/commands.js` (descriptions, queries, status); per-command evidence and source URLs are in `docs/commands-audit.json`.
 2. Remove mega0/méga0 from cleanup; do not substitute negated Mega levels. Use positive preflight mega1-&!favorite and ask users to star/tag those copies.
 3. Retain !maxmove1- and !candyxl: their exclusion semantics are supported; completed Hyper Training still requires manual protection.
 4. Replace two tradeevolve&traded combinations with explicit trade-evolution species lists.

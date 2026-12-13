@@ -24,7 +24,7 @@ const Analytics = (() => {
   }
   function track(name,data={}) {
     if (!allowed.has(name) || !enabled() || unavailable) return;
-    const safe = Object.fromEntries(Object.entries({...data,version:'@@VERSION@@'}).filter(([key,value]) => allowedData.has(key) && ['string','number','boolean'].includes(typeof value)));
+    const safe = Object.fromEntries(Object.entries({...data,version:VERSION}).filter(([key,value]) => allowedData.has(key) && ['string','number','boolean'].includes(typeof value)));
     if (send(name,safe)) return;
     if (!ready && queue.length<30) queue.push({name,data:safe});
   }

@@ -38,8 +38,4 @@ Failed clipboard writes (including fallbacks to the manual-copy dialog) are **no
 
 The `data-website-id` value in `index.html` is a public client identifier, not an admin secret. Never store Umami admin tokens in this repository.
 
-## Testing
-
-`node tests/copy-analytics.test.mjs` verifies clipboard success/fallback/failure branches and analytics allowlist/opt-out behavior using mocked interfaces with zero network access. `tests/browser.test.py` blocks all external hosts (including Umami) during Playwright tests.
-
 References: [Tracker functions](https://docs.umami.is/docs/tracker-functions), [Track events](https://docs.umami.is/docs/track-events), [Tracker configuration](https://docs.umami.is/docs/tracker-configuration).

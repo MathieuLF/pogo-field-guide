@@ -1,4 +1,6 @@
-const filters = JSON.parse(document.getElementById('filter-data').textContent);
+const VERSION = '1.3.0';
+(()=>{'use strict';
+const filters = COMMANDS;
 const by = new Map(filters.map(f=>[f.id,f]));
 const dailyOrder = ['unprotected-extremes','rare-unstarred','dex-ready','dex-blocked','iv90-review','pvp-great','keep-unique','dupes','friend-gift'];
 const daily = dailyOrder.filter(id=>by.has(id));
@@ -20,7 +22,7 @@ const savedBuilder=load('builder',{});
 let mode=['80','90','95'].includes(savedBuilder?.mode)?savedBuilder.mode:'90';
 const optionIds=['duplicates','pvp','old','today'];
 for(const id of optionIds) if(typeof savedBuilder?.[id]==='boolean') $(id).checked=savedBuilder[id];
-const tr=key=>I[ui][key]??key;
+const tr=key=>(I[ui][key]??key).replace('{version}',VERSION);
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const index=new Map(filters.map(f=>[f.id,norm([f.title.en,f.title.fr,f.desc.en,f.desc.fr,f.query.en,f.query.fr,...(cats.find(c=>c[0]===f.cat)||[])].join(' '))]));
@@ -173,7 +175,7 @@ function renderDiagnostics(){
   const fragment=document.createDocumentFragment();$('builderQuery').textContent.split('&').forEach((clause,i)=>{const d=el('div','diagrow'),code=el('code',null,clause),b=el('button','copy');code.dir='ltr';code.setAttribute('lang',game);b.type='button';b.dataset.diagnostic=String(i);copyLabel(b);b.setAttribute('aria-label',tr('copy')+': '+clause);d.append(el('span','num',String(i+1).padStart(2,'0')),code,b);fragment.append(d);});$('diagnostics').replaceChildren(fragment);
 }
 function render(){
-  document.documentElement.lang=ui;document.title=tr('pageTitle');$('ui').value=ui;$('game').value=game;
+  document.documentElement.lang=ui;document.title=tr('pageTitle');$('version').textContent='v'+VERSION;$('ui').value=ui;$('game').value=game;
   document.querySelectorAll('[data-i]').forEach(n=>n.textContent=tr(n.dataset.i));document.querySelectorAll('[data-i-title]').forEach(n=>n.title=tr(n.dataset.iTitle));
   $('homeLink').setAttribute('aria-label',tr('reload'));$('search').placeholder=tr('placeholder');$('clear').setAttribute('aria-label',tr('clear'));
   $('tabs').setAttribute('aria-label',tr('tabsLabel'));$('cats').setAttribute('aria-label',tr('catsLabel'));$('creditsClose').setAttribute('aria-label',tr('close'));$('manualCopyClose').setAttribute('aria-label',tr('close'));
@@ -221,3 +223,4 @@ $('creditsOpen').addEventListener('click',()=>{showDialog($('creditsDialog'),$('
 $('studioLink').addEventListener('click',()=>track('studio_click'));
 $('prideTrigger').addEventListener('click',togglePride);
 render();
+})();

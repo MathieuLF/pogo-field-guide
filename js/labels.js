@@ -1,4 +1,5 @@
-{
+// Interface strings. {version} is replaced at runtime.
+const I = {
   "en": {
     "skip": "Skip to commands",
     "ui": "Interface",
@@ -65,7 +66,7 @@
     "saveTitle": "Save searches in Pokémon GO",
     "saveHint": "Paste → See More → long-press the recent search to save → long-press the saved search to rename. The saved name is not a searchable keyword.",
     "pinHint": "The star pins a command in this browser. It does not favorite any Pokémon in the game.",
-    "disclaimer": "Independent fan tool · v@@VERSION@@",
+    "disclaimer": "Independent fan tool · v{version}",
     "reload": "Reload the page",
     "pageTitle": "PoGO / commands — search reference",
     "searchHelp": "Copy a command. Paste it into the matching in-game search.",
@@ -85,7 +86,7 @@
     "catsLabel": "Command categories",
     "credits": "Credits",
     "creditsTitle": "Credits & sources",
-    "creditsKicker": "PoGO / commands · v@@VERSION@@",
+    "creditsKicker": "PoGO / commands · v{version}",
     "newTab": "opens in a new tab",
     "sourceIntro": "Search keywords checked against the official help and original community research. Searches are not executed in your Pokémon GO account.",
     "officialTitle": "Official Pokémon GO help",
@@ -174,7 +175,7 @@
     "saveTitle": "Enregistrer une recherche dans Pokémon GO",
     "saveHint": "Colle → Voir plus → appui long sur la recherche récente pour l’enregistrer → appui long sur la recherche enregistrée pour la renommer. Le nom enregistré ne sert pas de mot-clé.",
     "pinHint": "L’étoile épingle une commande dans ce navigateur. Elle ne met aucun Pokémon en favoris dans le jeu.",
-    "disclaimer": "Outil de fans indépendant · v@@VERSION@@",
+    "disclaimer": "Outil de fans indépendant · v{version}",
     "reload": "Recharger la page",
     "pageTitle": "PoGO / commands — référence de recherche",
     "searchHelp": "Copie une commande. Colle-la dans la recherche correspondante du jeu.",
@@ -194,7 +195,7 @@
     "catsLabel": "Catégories de commandes",
     "credits": "Crédits",
     "creditsTitle": "Crédits et sources",
-    "creditsKicker": "PoGO / commands · v@@VERSION@@",
+    "creditsKicker": "PoGO / commands · v{version}",
     "newTab": "s’ouvre dans un nouvel onglet",
     "sourceIntro": "Mots-clés comparés à l’aide officielle et à la recherche communautaire originale. Aucune recherche n’est exécutée dans ton compte Pokémon GO.",
     "officialTitle": "Aide officielle Pokémon GO",
@@ -217,4 +218,4 @@
     "prideToggle": "Activer ou désactiver le mode arc-en-ciel",
     "searchShortcut": "Appuie sur / pour chercher; Échap efface le champ."
   }
-}
+};

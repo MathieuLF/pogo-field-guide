@@ -24,7 +24,7 @@ Click **Copy** on any command and paste it into the corresponding in-game search
 
 ## Command Audit & Limitations
 
-All 121 catalog entries were audited against official Pokémon GO help (EN/FR), community research (Leidwesen SearchPhrases / PhraseTranslator), and extracted game localization data. Full per-command provenance is recorded in [src/commands.json](src/commands.json) and [docs/commands-audit.json](docs/commands-audit.json) (summary in [docs/commands-audit.md](docs/commands-audit.md)).
+All 121 catalog entries were audited against official Pokémon GO help (EN/FR), community research (Leidwesen SearchPhrases / PhraseTranslator), and extracted game localization data. Full per-command provenance is recorded in [docs/commands-audit.json](docs/commands-audit.json) (summary in [docs/commands-audit.md](docs/commands-audit.md)).
 
 Key audit notes:
 
@@ -48,13 +48,16 @@ Badges indicate evidence level: **documented** (supported keywords), **community
 
 Exact hundos (`15/15/15`) and nundos (`0/0/0`) are excluded in every mode. Appraisal bands conservatively protect some spreads below the threshold. The generated query is a **review shortlist**, not a safe automatic transfer list — favorite/tag important Pokémon first, inspect forms and PvP candidates individually, and remember that `count` / `total` groups by Pokédex number rather than form. Transfers cannot be undone.
 
-## Build
+## Run locally
 
-`index.html` is generated and not tracked. Edit the files in `src/`, then run:
+Plain static site, no build step: open `index.html` in a browser, or serve the folder with any static web server.
 
-```bash
-python build.py
-```
+- `index.html` — page structure
+- `css/style.css` — styles
+- `js/commands.js` — command catalog (EN/FR)
+- `js/labels.js` — interface strings (EN/FR)
+- `js/engine.js` — cleanup query generator
+- `js/app.js` — interface logic; the version number is set at the top
 
 ## Credits & Sources
 
