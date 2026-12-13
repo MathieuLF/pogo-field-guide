@@ -13,6 +13,7 @@ The command catalog is unchanged (121 entries, identical queries).
 - Keyboard focus could leave the open Credits or manual-copy dialog: recent Chromium lets Tab move from a native modal `<dialog>` to the browser UI. Focus now cycles inside the dialog in both directions.
 - Cleanup builder: changing an option or language during the "Copied!" feedback left the Copy and Mega-preflight buttons half in the copied state.
 - Switching view (tabs, empty-state "clear filters") now cancels a pending search render. In 1.2.0 this was only done on clear, Escape and the Easter egg.
+- `view_change` analytics event was sent when clicking the tab that was already active.
 
 ### Added
 
@@ -46,10 +47,16 @@ First release tracked in this repository. Earlier versions, up to 1.1.0, were no
 - Cleanup builder: IV thresholds (`0–2★`, `90%+`, `95%+`), duplicate / PvP / catch-age options, length counter and per-clause diagnostic copies. Hundos and nundos are excluded in every mode.
 - Global search across both languages, diacritic-insensitive, never hidden by the selected tab or category; `/` focuses it and Escape clears it.
 - Copy feedback; if automatic copy fails, a manual-copy dialog opens with the text selected.
-- Credits modal with sources and legal notes.
+- Credits modal with sources, privacy and legal notes.
 - Header brand reloads the page; Nethercore Studio footer link opens in a new tab.
-- Optional Pride Easter egg (footer ✦, or `pride` + Enter in the search).
+- Optional Pride Easter egg (footer ✦, or `pride` + Enter in the search), never stored or tracked.
 - Compact dark design responsive from 320 px, wrapping code on small screens, print stylesheet and `prefers-reduced-motion` support.
+
+### Analytics
+
+- Umami tracker (`stats.nethercore.dev`) with query strings and hashes excluded.
+- Custom events `command_copy`, `cleanup_copy`, `diagnostic_copy`, `language_change`, `command_pin`, `credits_open`, `studio_click` and `view_change`, limited to an allowlist of fields; copies are counted only when they succeed.
+- Search text, raw queries, custom tag names and Pride state are never sent. Events are disabled on `file:`, `localhost`, `127.0.0.1` and when `umami.disabled` is set; the page works the same with the tracker blocked.
 
 [Unreleased]: https://github.com/MathieuLF/pogo-field-guide/compare/v1.3.0...HEAD
 [1.3.0]: https://github.com/MathieuLF/pogo-field-guide/compare/v1.2.0...v1.3.0
